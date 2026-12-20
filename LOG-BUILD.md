@@ -87,6 +87,8 @@ AWS dipakai membangun app). Tambahkan baris baru setiap ada langkah penting.
 - Sebelum publik: nomor akun AWS, nama user SSO, dan ID otorisasi disamarkan di file bukti; `PANDUAN-LANGKAH.md`
   (memuat URL portal SSO) dan gambar bukti tidak ikut repo.
 - Repo publik: https://github.com/akhyarlubis/medan-dulu-kini (commit awal `d4215f3`).
+- 16.24 WIB: Akhyar menyetujui ("ya, production"); deploy production `tlwxd6ck6u` berhasil (5.7 s), foto Kesawan
+  baru terverifikasi di https://medan-dulu-kini.amplify.app. Bukti: `bukti/10c-production-2.txt`.
 
 ## Berikutnya
 

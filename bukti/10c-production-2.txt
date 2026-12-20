@@ -1,0 +1,18 @@
+﻿Bukti 10c - deploy production kedua (foto Kesawan dirapatkan; disetujui Akhyar 16.24 WIB)
+Waktu mulai: 2026-12-20 16.25.12 +07:00
+Perintah: aws amplifygen3 deploy --env production --region us-east-1
+
+Deploying to App "medan-dulu-kini"
+-> Uploading files
+OK Files uploaded in 2.3s
+
+DeploymentID tlwxd6ck6u created in Environment production!
+  Visit:    https://medan-dulu-kini.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/medan-dulu-kini/deployments/production/tlwxd6ck6u
+  -> In progress...
+  OK Built in 2.5s
+  OK Deployed in 1.2s
+  OK Deployment succeeded! (5.7s)
+OK https://medan-dulu-kini.amplify.app answers 200 after 1s
+The change reaches all visitors in about 5 to 10 seconds.
+exit=0
