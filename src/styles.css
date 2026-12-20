@@ -267,3 +267,24 @@ h3 { font-size: 1.15rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Kamera saat ponsel dimiringkan (mendatar): panel pindah ke kolom kanan agar bingkai tetap besar. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .kamera { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .kamera:has(.panel) { grid-template-columns: minmax(0, 1fr) min(44vw, 340px); }
+  .kamera-atas, .bingkai-area, .hasil { grid-column: 1 / -1; }
+  .kamera:has(.panel) .kamera-atas, .kamera:has(.panel) .bingkai-area { grid-column: 1; }
+  .bingkai-area, .hasil { grid-row: 2; }
+  .panel { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; min-height: 0;
+    border-radius: 22px 0 0 22px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) 12px; }
+  .panel-isi { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; margin-bottom: 4px; }
+  .panel-isi[hidden] { display: none; }
+  .penggeser { margin: 6px 0 2px; }
+  .baris-rana { flex: none; width: 100%; margin-top: auto; }
+  .rana { width: 64px; height: 64px; }
+  .rana-isi { width: 48px; height: 48px; }
+  .hasil { padding: 8px 16px; }
+  .hasil img { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); margin: 0 auto; }
+  .hasil .aksi { justify-content: center; margin-top: 8px; }
+}

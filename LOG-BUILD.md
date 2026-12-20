@@ -134,6 +134,23 @@ Akhyar mencatat bahwa titik asli foto Kesawan ada di tengah jalan, lalu menyetuj
 - Deploy preview `eaidh7hac3` berhasil (6.6 s). Bukti: `bukti/14a`–`14e` (gambar), `bukti/14f-deploy-preview-titik-aman.txt`.
 - Production menunggu "ya, production v0.3".
 
+## 20 Des 2026: cek kesiapan uji lapangan mahasiswa
+
+Akhyar bertanya apakah app sudah bisa diuji 7 mahasiswa (18.49 WIB). Pemeriksaan di URL preview:
+
+- Preview menjalankan bundel yang sama dengan build lokal dari commit terbaru.
+- Beranda 1,28 MB, termuat 0,7 detik; 7 foto lama dari file lokal (bukan cadangan IIIF).
+- Kelima halaman situs memuat foto; catatan keselamatan hanya di dua situs Kesawan.
+- Kamera di 360x640: Tumpuk, Geser, Garis tepi, Atur foto lama + Kembalikan, kartu 1920 px, izin ditolak (pesan pemulihan + galeri), jalur foto dari galeri. Konsol tanpa galat.
+- **Masalah ditemukan**: saat ponsel dimiringkan (mendatar, mis. 740x360), panel menutupi layar, bingkai foto lama
+  mengecil menjadi 0 dan tombol rana terpotong. Diperbaiki dengan tata letak dua kolom khusus layar mendatar pendek
+  (`@media (orientation: landscape) and (max-height: 540px)`): bingkai di kiri, panel di kanan, hanya isi panel
+  yang bergulir sehingga rana selalu terlihat; kartu hasil dibatasi tingginya agar tombol Unduh terlihat.
+  Diuji di 740x360, 667x375, 844x390; tampilan tegak 375x812 tidak berubah.
+- Deploy preview `u9fn9m1c83`. Bukti: `bukti/15a`–`15d` (gambar), `bukti/15e-deploy-preview-mendatar.txt`.
+- Belum bisa diuji di sini (perlu ponsel asli): izin kamera Safari iOS, cubit dua jari, tombol Bagikan (Web Share),
+  unduhan kartu di iOS, kamera belakang yang dipilih otomatis.
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
