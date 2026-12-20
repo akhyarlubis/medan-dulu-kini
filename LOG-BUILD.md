@@ -1,0 +1,86 @@
+# Log build: bagaimana skill Amplify dipakai
+
+Catatan ini mendampingi screenshot di `bukti/` sebagai bukti syarat no. 1 (skill Amplify dari Agent Toolkit for
+AWS dipakai membangun app). Tambahkan baris baru setiap ada langkah penting.
+
+## 20 Des 2026: kerangka v0.1
+
+- Sumber skill: `aws-amplify` dari repositori resmi Agent Toolkit for AWS
+  (github.com/aws/agent-toolkit-for-aws, `skills/core-skills/aws-amplify`, metadata version 3).
+- Keputusan yang mengikuti skill:
+  - **Gen 3** (`aws amplifygen3`), karena proyek baru tanpa file Amplify (aturan "Gen 3 or Gen 2: Decide First").
+  - App statis **Vite**: menurut tabel *Framework Adapters* di `references/getting-started.md`, Vite tidak butuh
+    adapter dan output-nya `dist`; `aws amplifygen3 create` akan mendeteksinya dan menulis `amplify.jsonc`.
+  - Router berbasis hash, sehingga tidak perlu `spa_fallback` (`references/core-routes.md`). Tidak memakai rute
+    `"/*"`, yang menurut skill membuat app kosong.
+  - Deploy pertama ke **preview**; production hanya setelah pemilik setuju (Critical Rule 3).
+  - Tanpa backend, tanpa database, tanpa layanan berbayar lain: tetap di paket **Basic ($0)**.
+  - `.gitignore` mengecualikan `.env*`, `.secrets/`, dan `/.amplify/` (bagian *Security Considerations*).
+  - `npm run build` dicek lokal sebelum deploy (Critical Rule 2): build berhasil, 35 modul, JS 52.9 KB gzip.
+- Ditulis oleh: Claude (proyek Claude "Amplify Your Ideas"), dijalankan/di-deploy oleh Akhyar dari laptop.
+
+## 20 Des 2026: persiapan Agent Toolkit (dijalankan Claude dari laptop lewat Remote Control)
+
+- 14.37 WIB: AWS CLI 2.32.28 (terlalu lama untuk `amplifygen3`), uv 0.11.21 sudah ada.
+- 14.46 WIB: AWS CLI di-upgrade lewat `winget upgrade Amazon.AWSCLI` ke **2.44.5**; perintah
+  `aws amplifygen3` dan `aws configure agent-toolkit` tersedia. Bukti: `bukti/01-aws-cli-versi.txt`.
+- 15.01 WIB: Akhyar login sendiri (`aws configure sso --profile amplify`); `sts get-caller-identity` menyebut
+  role **AmplifyBuild** (user <user>), region default ap-southeast-1. Bukti: `bukti/02-login-aws.txt`.
+- 15.06 WIB: wizard Agent Toolkit muncul langsung di akhir `aws configure sso` dan dijalankan Akhyar sendiri:
+  agen terdeteksi Claude Code, Codex, Kiro; 28 skill default terpasang, termasuk **aws-amplify**; server MCP AWS
+  dikonfigurasi untuk Claude Code dan Kiro (ap-southeast-1); auto-update skill aktif. Bukti:
+  `bukti/03a-wizard-deteksi-agen.png`, `bukti/03b-wizard-daftar-skill-aws-amplify.png`,
+  `bukti/03-wizard-agent-toolkit.png`.
+- 15.08 WIB: folder skill `aws-amplify` (SKILL.md + references) ada di `.kiro`, `.claude` dan `.agents`.
+  Bukti: `bukti/05-folder-skill-amplify.txt`.
+- 15.08 WIB: Claude memuat skill aws-amplify di Claude Code dan menjalankan Critical Rule 1
+  (`aws amplifygen3 app list`):
+  - ap-southeast-1: `Amplify is not available in the ap-southeast-1 Region.` (exit 244), jadi pakai **us-east-1**.
+  - us-east-1: **AccessDenied**, karena role AmplifyBuild belum punya izin `amplifygen3:ListApps`.
+    Deploy dihentikan; permission set perlu ditambah izin oleh admin. Bukti: `bukti/05b-amplify-app-list.txt`.
+- 15.17 WIB: izin amplifygen3 ditambah admin; `app list` us-east-1 berhasil ("No apps found").
+- 15.18 WIB: `npm run build` lokal (Critical Rule 2): sebelumnya `npm install` karena vite belum terpasang di
+  laptop; build berhasil, 35 modul, JS 52.88 KB gzip.
+- 15.20 WIB: `aws amplifygen3 create --name medan-dulu-kini --region us-east-1` **gagal** (exit 254): CLI sempat
+  membuat 2 role IAM (`Amplify-medan-dulu-kini-preview-role-45ba5e5c`, `...-production-role-885ccf16`), lalu gagal
+  dan tidak bisa membersihkannya karena AmplifyBuild tidak punya `iam:ListAttachedRolePolicies`. App tidak dibuat,
+  `amplify.jsonc` tidak ditulis. Role IAM tidak dikenai biaya. Usulan kebijakan izin:
+  `bukti/kebijakan-izin-AmplifyBuild.json`. Bukti: `bukti/06-amplify-create.txt`.
+- 15.33 WIB: setelah kebijakan izin diperbarui admin, `create` diulang dan **berhasil**: app `medan-dulu-kini`
+  (us-east-1), environment `preview` (default) dan `production`; `amplify.jsonc` ditulis CLI
+  (`npm ci` / `npm run build` / `dist`). Bukti: `bukti/06-amplify-create-2.txt`.
+- 15.34 WIB: `aws amplifygen3 deploy --env preview --region us-east-1`: **Deployment succeeded** (9.3 s),
+  DeploymentID e9yqglc289. URL preview: https://preview-h535--medan-dulu-kini.amplify.app (menjawab 200; 5 kartu
+  situs, foto lama /foto/*.jpg menjawab 200). Bukti: `bukti/07-deploy-preview.txt`,
+  `bukti/07b-preview-live-browser.jpg`. Production **belum**: menunggu "ya" dari Akhyar (Critical Rule 3).
+
+## 20 Des 2026: v0.2, merapikan data situs (disetujui Akhyar, 15.43 WIB)
+
+- Potongan IIIF lembar album RP-F-AA3189-5 (`myuce`) diukur dari piksel lembar 1200 px, supaya hanya berisi
+  foto tanpa kertas album dan teks keterangan: Balai Kota `pct:20.67,19.08,57.83,27.93`, Istana Maimun
+  `pct:20.50,51.20,57.67,23.87`.
+- Masjid Raya Al-Mashun kini punya foto lama: *Minaret van de Grote Moskee (Masjid Raya Al Mashun) in Medan*,
+  anonim, sekitar 1900–1920, Rijksmuseum **RP-F-F01149-MP** (https://id.rijksmuseum.nl/200337581), IIIF `wRhPe`,
+  lisensi **Public Domain Mark 1.0** (dicek di record Linked Art Rijksmuseum). Ditemukan lewat API
+  `data.rijksmuseum.nl/search/collection`. Potongan `pct:22.88,4.79,50.38,87.82` (tanpa halaman album biru).
+- Kotak "Masih kami cek" diganti ajakan warga **"Bantu kami memastikan"**: pertanyaan per situs + tombol
+  "Kirim info" (mailto tanpa penerima, subjek dan isi terisi) dan "Salin teks".
+- Perbaikan: IIIF 3 menolak lebar tetap 1600 px untuk potongan yang lebih kecil (HTTP 400 pada foto potret
+  masjid), jadi URL IIIF memakai ukuran `!1600,1600` (muat tanpa memperbesar). Foto potret dibatasi 75vh.
+- Deploy preview 2 dan 3 berhasil (`1s511syn21`, `ltxyaspte1`). Bukti: `bukti/07c-deploy-preview-2.txt`,
+  `bukti/07d-deploy-preview-3.txt`, `bukti/07e-bantu-kami-memastikan.jpg`, `bukti/07f-masjid-raya-foto-lama.jpg`,
+  `bukti/07g-balai-kota-potongan-rapat.jpg`.
+- 15.57 WIB: penerima "Kirim info" diisi email yang ditetapkan Akhyar; deploy preview `h54ivsxs67` berhasil.
+
+## 20 Des 2026: production live
+
+- 16.01 WIB: Akhyar menyetujui ("ya, deploy production"). `aws amplifygen3 deploy --env production --region us-east-1`:
+  **Deployment succeeded** (7.6 s), DeploymentID `1gah65askx`.
+- URL publik untuk juri: **https://medan-dulu-kini.amplify.app** (menjawab 200; 5 situs dan 5 foto lama termuat).
+- Bukti: `bukti/10-production-live.txt`, `bukti/10b-production-live-browser.jpg`.
+
+## Berikutnya
+
+- [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
+- [ ] Deploy production, catat URL publik di sini.
+- [ ] Hubungkan repo GitHub (`aws amplifygen3 app edit --git . --git-branch main`) setelah repo dibuat.

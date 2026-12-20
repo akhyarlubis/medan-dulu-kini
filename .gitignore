@@ -1,0 +1,17 @@
+node_modules/
+dist/
+/.amplify/
+.env*
+.secrets/
+# Foto lama diunduh ulang saat build (lihat scripts/unduh-foto.mjs)
+public/foto/*.jpg
+# Screenshot bukti disimpan lokal; unggah yang perlu saja ke repo/artikel
+bukti/*.png
+bukti/*.jpg
+
+# Arsip lokal
+_arsip/
+
+# Panduan internal (memuat URL portal SSO dan nomor akun AWS)
+PANDUAN-LANGKAH.md
+

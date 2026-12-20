@@ -1,0 +1,26 @@
+{
+  "name": "medan-dulu-kini",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Kamera rephotography: foto lama Medan ditumpuk di atas kamera ponsel, lalu jadi kartu Dulu & Kini.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "unduh-foto": "node scripts/unduh-foto.mjs",
+    "prebuild": "node scripts/unduh-foto.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.6"
+  }
+}

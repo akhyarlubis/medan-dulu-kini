@@ -1,0 +1,21 @@
+# Daftar bukti untuk submisi
+
+Syarat no. 1 hackathon: bukti skill Amplify terpasang di AWS Agent Toolkit **dan dipakai** membangun app.
+Simpan semua screenshot di folder ini dengan nama di bawah. Centang bila sudah.
+
+| No | File | Isi | Status |
+|---|---|---|---|
+| 01 | `01-aws-cli-versi.png` | `aws --version` (2.35.0 atau lebih baru) | ☐ |
+| 02 | `02-login-aws.png` | `aws sts get-caller-identity` menyebut AmplifyBuild | ☐ |
+| 03 | `03-wizard-agent-toolkit.png` | Layar akhir `aws configure agent-toolkit` | ☐ |
+| 04 | `04-kiro-skill-amplify.png` | Kiro menyebut skill **aws-amplify** tersedia | ☐ |
+| 05 | `05-folder-skill-amplify.png` | Folder skill `aws-amplify` di laptop | ☐ |
+| 06 | `06-kiro-pakai-skill.png` | Kiro memuat skill aws-amplify saat deploy | ☐ |
+| 07 | `07-deploy-berhasil.png` | `Deployment succeeded` + `Visit:` | ☐ |
+| 08 | `08-app-di-ponsel.png` | App terbuka di ponsel, kamera + foto lama | ☐ |
+| 09 | `09-kartu-pertama.jpg` | Kartu Dulu & Kini pertama | ☐ |
+| 10 | `10-production-live.png` | Deploy production + URL publik | ☐ |
+| 11 | `11-paket-basic.png` | Konsol Amplify: paket Basic ($0) | ☐ |
+
+Tips: jam/tanggal Windows sebaiknya terlihat. Tutup nomor akun AWS dan email bila screenshot akan dipublikasikan.
+Catatan teks pendamping ada di `../LOG-BUILD.md`.

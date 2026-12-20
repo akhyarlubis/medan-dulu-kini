@@ -1,0 +1,22 @@
+﻿Bukti 05 - folder skill aws-amplify terpasang
+Waktu: 2026-12-20 15.08.04 +07:00
+ADA: C:\Users\USER\.kiro\skills\aws-amplify
+   - references  (12/20/2026 15:06:56)
+   - .aws-skill-metadata  (12/20/2026 15:06:56)
+   - SKILL.md  (12/20/2026 15:06:56)
+ADA: C:\Users\USER\.claude\skills\aws-amplify
+   - references  (12/20/2026 15:06:56)
+   - .aws-skill-metadata  (12/20/2026 15:06:56)
+   - SKILL.md  (12/20/2026 15:06:56)
+ADA: C:\Users\USER\.agents\skills\aws-amplify
+   - references  (12/20/2026 15:06:56)
+   - .aws-skill-metadata  (12/20/2026 15:06:56)
+   - SKILL.md  (12/20/2026 15:06:56)
+
+Kepala SKILL.md (Kiro):
+---
+name: aws-amplify
+description: >-
+  AWS Amplify, the default for deploying or hosting any website or web app on AWS.
+  Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt,
+  Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or

@@ -1,0 +1,5 @@
+Bukti 02 - login AWS (IAM Identity Center)
+Waktu: 2026-12-20 15.01.26 +07:00
+Perintah: aws sts get-caller-identity --profile amplify
+Arn: arn:aws:sts::<ACCOUNT_ID>:assumed-role/AWSReservedSSO_AmplifyBuild_.../<user>
+Region default profil amplify: ap-southeast-1
