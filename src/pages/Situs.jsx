@@ -1,62 +1,89 @@
 import { useState } from 'react'
-import { cariSitus, urlPeta } from '../data/situs.js'
+import { cariSitus, teksSitus, urlPeta } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
+import { useBahasa } from '../lib/bahasa.jsx'
 
 export default function Situs({ id }) {
-  const situs = cariSitus(id)
+  const { t, bahasa } = useBahasa()
+  const situs = teksSitus(cariSitus(id), bahasa)
   if (!situs) {
     return (
       <main className="isi">
-        <h1>Situs tidak ditemukan</h1>
+        <h1>{t('situs.tidakDitemukan')}</h1>
         <p>
-          <a className="tombol" href="#/">Lihat semua situs</a>
+          <a className="tombol" href="#/">
+            {t('situs.lihatSemua')}
+          </a>
         </p>
       </main>
     )
   }
   const f = situs.foto
   return (
-    <main className="isi">
-      <p>
-        <a href="#/">← Semua situs</a>
+    <main className="isi isi-sempit">
+      <p className="remah">
+        <a href="#/">{t('situs.semua')}</a>
       </p>
       <h1>{situs.nama}</h1>
-      <p className="kecil">{situs.namaKini}</p>
+      <p className="kecil">
+        {situs.namaKini}
+        {situs.tahunSingkat && (
+          <>
+            {' · '}
+            <span className="lencana">
+              {situs.tahunSingkat} <span aria-hidden="true">→</span> {t('hero.kini').toLowerCase()}
+            </span>
+          </>
+        )}
+      </p>
 
       <figure className="foto-besar">
         <FotoLama situs={situs} />
-        {f && (
-          <figcaption>
-            <em>{f.judulArsip}</em>. {f.pembuat}, {situs.tahunFoto}. {f.koleksi} ({f.nomor}),{' '}
+      </figure>
+
+      <div className="aksi aksi-lekat">
+        <a className="tombol tombol-utama tombol-besar" href={`#/kamera/${situs.id}`}>
+          <IkonKamera /> {t('situs.bukaKamera')}
+        </a>
+        <a className="tombol" href={urlPeta(situs)} target="_blank" rel="noreferrer">
+          {t('situs.petunjukArah')}
+        </a>
+      </div>
+
+      <section>
+        <h2>{t('situs.ceritanya')}</h2>
+        <p>{situs.cerita}</p>
+        <h2>{t('situs.caraMemotret')}</h2>
+        <p>{situs.petunjuk}</p>
+      </section>
+
+      {f && (
+        <details className="tentang-foto">
+          <summary>{t('situs.tentangFoto')}</summary>
+          <p className="kecil">
+            <em lang="nl">{f.judulArsip}</em>. {f.pembuat}, {situs.tahunFoto}. {f.koleksi} ({f.nomor}),{' '}
             <a href={f.lisensi.url} target="_blank" rel="noreferrer">
               {f.lisensi.nama}
             </a>
             .{' '}
             <a href={f.sumber} target="_blank" rel="noreferrer">
-              Sumber
+              {t('situs.sumber')}
             </a>
-          </figcaption>
-        )}
-      </figure>
-
-      <div className="aksi">
-        <a className="tombol tombol-utama" href={`#/kamera/${situs.id}`}>
-          Buka kamera Dulu &amp; Kini
-        </a>
-        <a className="tombol" href={urlPeta(situs)} target="_blank" rel="noreferrer">
-          Petunjuk arah
-        </a>
-      </div>
-
-      <section>
-        <h2>Ceritanya</h2>
-        <p>{situs.cerita}</p>
-        <h2>Cara memotret</h2>
-        <p>{situs.petunjuk}</p>
-      </section>
+          </p>
+        </details>
+      )}
 
       {situs.verifikasi?.length > 0 && <BantuMemastikan situs={situs} />}
     </main>
+  )
+}
+
+function IkonKamera() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </svg>
   )
 }
 
@@ -66,30 +93,28 @@ export default function Situs({ id }) {
 const EMAIL_INFO = 'akhyarlbs@pancabudi.ac.id' // ditetapkan pemilik proyek, 20 Des 2026
 
 function BantuMemastikan({ situs }) {
+  const { t } = useBahasa()
   const [status, setStatus] = useState('')
-  const subjek = `Medan Dulu & Kini: info untuk ${situs.nama}`
+  const subjek = t('bantu.subjek', { nama: situs.nama })
   const isi =
-    `Situs: ${situs.nama} (${situs.namaKini})\n\n` +
-    situs.verifikasi.map((v, i) => `${i + 1}. ${v}\n   Jawaban saya: \n`).join('\n') +
-    `\nSumber atau cara saya tahu (opsional): \n`
+    `${t('bantu.situs')}: ${situs.nama} (${situs.namaKini})\n\n` +
+    situs.verifikasi.map((v, i) => `${i + 1}. ${v}\n   ${t('bantu.jawaban')}: \n`).join('\n') +
+    `\n${t('bantu.sumber')}: \n`
   const mailto = `mailto:${EMAIL_INFO}?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(isi)}`
 
   async function salin() {
     try {
       await navigator.clipboard.writeText(`${subjek}\n\n${isi}`)
-      setStatus(`Teks tersalin. Tempel di pesan Anda, lalu kirim ke ${EMAIL_INFO}.`)
+      setStatus(t('bantu.tersalin', { email: EMAIL_INFO }))
     } catch {
-      setStatus('Gagal menyalin. Silakan pakai tombol Kirim info.')
+      setStatus(t('bantu.gagalSalin'))
     }
   }
 
   return (
     <aside className="catatan" aria-labelledby="bantu-judul">
-      <strong id="bantu-judul">Bantu kami memastikan</strong>
-      <p className="kecil">
-        Arsip foto lama tidak selalu lengkap. Kalau Anda tahu jawabannya, dari ingatan, keluarga, atau sumber
-        tertulis, kabari kami.
-      </p>
+      <strong id="bantu-judul">{t('bantu.judul')}</strong>
+      <p className="kecil">{t('bantu.isi')}</p>
       <ul>
         {situs.verifikasi.map((v) => (
           <li key={v}>{v}</li>
@@ -97,10 +122,10 @@ function BantuMemastikan({ situs }) {
       </ul>
       <div className="aksi">
         <a className="tombol tombol-utama" href={mailto}>
-          Kirim info
+          {t('bantu.kirim')}
         </a>
         <button type="button" className="tombol" onClick={salin}>
-          Salin teks
+          {t('bantu.salin')}
         </button>
       </div>
       <p className="kecil" role="status" aria-live="polite">

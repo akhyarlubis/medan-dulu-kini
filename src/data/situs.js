@@ -7,6 +7,8 @@
 // foto.region : potongan IIIF "pct:x,y,lebar,tinggi" yang hanya berisi foto (tanpa halaman album/keterangan).
 // koordinat   : PERKIRAAN, wajib dicek di lapangan sebelum uji relawan.
 // verifikasi  : pertanyaan yang belum terjawab, ditampilkan sebagai ajakan "Bantu kami memastikan".
+// tahunSingkat: tahun foto untuk lencana dan kartu.
+// en          : terjemahan Inggris dari kolom teks (tanpa fakta tambahan).
 
 const RIJKS_LISENSI = {
   nama: 'Public Domain Mark 1.0',
@@ -37,6 +39,17 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Ruko mana saja di foto yang masih berdiri?'],
+    tahunSingkat: '1898',
+    en: {
+      nama: 'Jalan Kesawan (looking south)',
+      tahunFoto: '1898 or earlier',
+      ringkas:
+        'Kesawan is the oldest trading street in central Medan. Its rows of shophouses and trading offices were once the face of the city.',
+      cerita:
+        'In the late 19th century, Kesawan was busy with shops, trading offices, horse carriages, and people on foot. Some of the old shophouses still stand today, next to newer buildings. Try standing in the middle of the pavement, point your camera south, and look for the same rooflines.',
+      petunjuk: 'Stand at the side of the street, facing south. Match the rooflines of the shophouses on the left and right.',
+      verifikasi: ['Where exactly did the photographer stand? Which shophouses in the photo are still standing?'],
+    },
   },
   {
     id: 'kesawan-utara',
@@ -60,6 +73,16 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Ruko mana saja di foto yang masih berdiri?'],
+    tahunSingkat: '1898',
+    en: {
+      nama: 'Jalan Kesawan (looking north)',
+      tahunFoto: '1898 or earlier',
+      ringkas: 'Another view of the same street, this time facing north.',
+      cerita:
+        'This photo was taken by the same photographer from the opposite direction. Two photos of one street are a chance to compare what has survived and what has disappeared in both directions.',
+      petunjuk: 'Stand at the side of the street, facing north. Pay attention to the width of the street and the height of the buildings.',
+      verifikasi: ['Where exactly did the photographer stand? Which shophouses in the photo are still standing?'],
+    },
   },
   {
     id: 'istana-maimun',
@@ -84,6 +107,17 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Apakah pagar dan jalan di depan istana masih di tempat yang sama?'],
+    tahunSingkat: '1898',
+    en: {
+      nama: 'Maimun Palace',
+      namaKini: 'Maimun Palace, Jl. Brigjen Katamso',
+      tahunFoto: '1898 or earlier',
+      ringkas: 'The palace of the Deli Sultanate, begun in 1888 under Sultan Ma’mun Al Rasyid Perkasa Alamsyah.',
+      cerita:
+        'Maimun Palace blends Malay, Islamic, and European elements. To this day the palace is still used by the family of the Deli Sultanate and is open to visitors. Compare the shape of the roof, the front steps, and the grounds in the old photo with what you see now.',
+      petunjuk: 'Stand in the front yard, some distance from the main steps, facing the palace front.',
+      verifikasi: ['Where exactly did the photographer stand? Are the fence and the road in front of the palace still in the same place?'],
+    },
   },
   {
     id: 'balai-kota-lama',
@@ -112,6 +146,21 @@ export const SITUS = [
       'Gedung berkubah di kanan disebut Javasche Bank. Apakah gedungnya masih berdiri?',
       'Di titik mana fotografer berdiri?',
     ],
+    tahunSingkat: '1898',
+    en: {
+      nama: 'Town Hall & Javasche Bank',
+      namaKini: 'Lapangan Merdeka area',
+      tahunFoto: '1898 or earlier (according to the archive)',
+      ringkas: 'The town government building and a bank around the Esplanade, now Lapangan Merdeka.',
+      cerita:
+        'The Lapangan Merdeka area is surrounded by important colonial buildings: the town hall, a bank, the post office, and a hotel. The archive records this photo as made no later than 1898, while the Old Town Hall building known today is usually said to date from 1908. The photo may show an older building. This is one of the things we want to check together with our users.',
+      petunjuk: 'Start from the side of Lapangan Merdeka. Look for an angle where the two buildings appear side by side.',
+      verifikasi: [
+        'The building on the left of the photo is labelled "Raads-Huis". Is it the same building as the Old Town Hall (built 1908–1909), or an older building that no longer exists?',
+        'The domed building on the right is labelled Javasche Bank. Is the building still standing?',
+        'Where exactly did the photographer stand?',
+      ],
+    },
   },
   {
     id: 'masjid-raya',
@@ -135,8 +184,25 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Lapangan di depan menara kini menjadi apa?'],
+    tahunSingkat: '1900–1920',
+    en: {
+      nama: 'Al-Mashun Great Mosque',
+      namaKini: 'Masjid Raya Al-Mashun, Jl. Sisingamangaraja',
+      tahunFoto: 'around 1900–1920',
+      ringkas: 'The great mosque of the Deli Sultanate, built from 1906 to 1909, not far from Maimun Palace.',
+      cerita:
+        'Al-Mashun Great Mosque was built on the initiative of Sultan Ma’mun Al Rasyid. This old photo comes from the travel album of an unknown traveller and shows the mosque’s minaret standing in a grass field. Compare the shape of the minaret and what surrounds it today.',
+      petunjuk: 'Find the mosque’s minaret, then step back until the whole minaret fits in the frame, with the low fence at the bottom.',
+      verifikasi: ['Where exactly did the photographer stand? What has the field in front of the minaret become?'],
+    },
   },
 ]
+
+// Teks situs dalam bahasa yang dipilih. Bagian `en` menimpa kolom berbahasa Indonesia.
+export function teksSitus(situs, bahasa) {
+  if (!situs) return null
+  return bahasa === 'en' && situs.en ? { ...situs, ...situs.en } : situs
+}
 
 export function cariSitus(id) {
   return SITUS.find((s) => s.id === id) || null

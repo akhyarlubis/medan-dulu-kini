@@ -90,6 +90,30 @@ AWS dipakai membangun app). Tambahkan baris baru setiap ada langkah penting.
 - 16.24 WIB: Akhyar menyetujui ("ya, production"); deploy production `tlwxd6ck6u` berhasil (5.7 s), foto Kesawan
   baru terverifikasi di https://medan-dulu-kini.amplify.app. Bukti: `bukti/10c-production-2.txt`.
 
+## 20 Des 2026: UI v0.3 (beranda, dwibahasa, kamera layar penuh)
+
+Akhyar meminta tinjauan UI/UX ("sepertinya bawaan template"), lalu menyetujui butir 1, 2, dan 5 (17.39 WIB).
+Dikerjakan di branch `ui-v0.3`; `main` dan production tidak berubah.
+
+- **Beranda**: penggeser dulu/kini (geser jari, keyboard lewat slider tersembunyi, goyang kecil sekali sebagai
+  isyarat), tombol **Mulai jelajah**, tiga langkah bergambar, kartu situs bernomor dengan lencana "1898 → kini".
+  Foto kini Kesawan dari mahasiswa belum ada; sementara sisi kanan memakai garis tepi foto lama dan berlabel
+  "Garis bantu di kamera". Cukup taruh `public/kini/kesawan-selatan.jpg` untuk menggantinya.
+- **Dwibahasa ID/EN**: `src/data/teks.js` (antarmuka) dan bagian `en` per situs (terjemahan, tanpa fakta baru).
+  Pilihan disimpan di localStorage, kunjungan pertama mengikuti bahasa peramban, `<html lang>` ikut berubah.
+- **Kamera**: layar penuh, bingkai seukuran foto lama dengan area luar diredupkan, mode baru **Garis tepi**
+  (Sobel di canvas, `src/lib/garisTepi.js`), grid 3×3, rana bulat 76 px, panel bawah bisa disembunyikan,
+  petunjuk sekali saat pertama dibuka. Izin ditolak: kontrol disembunyikan, tampil langkah pemulihan + galeri.
+  Kartu kini memotong persis isi bingkai yang terlihat (`potonganTerlihat` di `src/lib/kartu.js`).
+- **Identitas**: huruf judul Fraunces (OFL) di-bundle dari npm, tanpa CDN; logo bingkai terbelah; token warna.
+- Uji: lebar 375 px dan 1280 px; kamera disimulasikan dengan `canvas.captureStream` karena panel peramban
+  memblokir kamera (uji kamera asli tetap perlu di ponsel). Tidak ada galat konsol.
+- Galat yang ditemukan dan diperbaiki saat uji: logo terlipat dua baris di 375 px; bingkai kamera 20 px lebih
+  lebar dari layar (ukuran area terhitung dengan padding); hero terpotong di desktop.
+- Deploy preview `vjenis5xa8` berhasil (8.9 s): https://preview-h535--medan-dulu-kini.amplify.app.
+  Bukti: `bukti/12*-sebelum-*.jpg`, `bukti/13*-*.jpg` (gambar, tidak ikut repo), `bukti/13l-deploy-preview-ui-v03.txt`.
+- Production menunggu "ya" dari Akhyar.
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).

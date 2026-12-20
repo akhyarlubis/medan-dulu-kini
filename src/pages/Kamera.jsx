@@ -1,50 +1,150 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { cariSitus } from '../data/situs.js'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { cariSitus, teksSitus } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
-import { buatKartu } from '../lib/kartu.js'
+import { buatKartu, potonganTerlihat } from '../lib/kartu.js'
+import { buatGarisTepi } from '../lib/garisTepi.js'
+import { useBahasa } from '../lib/bahasa.jsx'
 
-function pesanGalatKamera(err) {
-  if (!window.isSecureContext) return 'Kamera hanya bisa dibuka lewat alamat https://.'
-  if (!navigator.mediaDevices?.getUserMedia) return 'Peramban ini tidak mendukung kamera web.'
+const KUNCI_TIPS = 'mdk-tips-kamera-v1'
+const MODE = ['tumpuk', 'geser', 'tepi']
+
+function kodeGalatKamera(err) {
+  if (!window.isSecureContext) return 'https'
+  if (!navigator.mediaDevices?.getUserMedia) return 'tidakDidukung'
   switch (err?.name) {
     case 'NotAllowedError':
     case 'SecurityError':
-      return 'Izin kamera ditolak. Izinkan kamera di pengaturan peramban, lalu coba lagi.'
+      return 'ditolak'
     case 'NotFoundError':
     case 'OverconstrainedError':
-      return 'Kamera tidak ditemukan di perangkat ini.'
+      return 'tidakAda'
     case 'NotReadableError':
-      return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.'
+      return 'dipakai'
     default:
-      return 'Kamera gagal dibuka.'
+      return 'umum'
   }
 }
 
+function sudahLihatTips() {
+  try {
+    return localStorage.getItem(KUNCI_TIPS) === '1'
+  } catch {
+    return true
+  }
+}
+
+const Ikon = {
+  kembali: (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+  ),
+  grid: (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+    </svg>
+  ),
+  tanya: (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8" />
+      <circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+    </svg>
+  ),
+  galeri: (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="9" cy="10" r="2" />
+      <path d="M3 18l5-5 4 4 3-3 6 6" />
+    </svg>
+  ),
+  atas: (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <path d="M6 15l6-6 6 6" />
+    </svg>
+  ),
+  bawah: (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  ),
+}
+
+function Tips({ onTutup }) {
+  const { t } = useBahasa()
+  const tombolRef = useRef(null)
+  useEffect(() => {
+    tombolRef.current?.focus()
+    const esc = (e) => e.key === 'Escape' && onTutup()
+    window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+  }, [onTutup])
+  return (
+    <div className="lembar-latar" onClick={onTutup}>
+      <div
+        className="lembar"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tips-judul"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="tips-judul">{t('kamera.tips.judul')}</h2>
+        <ol className="tips">
+          {[1, 2, 3].map((n) => (
+            <li key={n}>
+              <span className="langkah-nomor">{n}</span>
+              <span>{t(`kamera.tips.${n}`)}</span>
+            </li>
+          ))}
+        </ol>
+        <button ref={tombolRef} type="button" className="tombol tombol-utama tombol-penuh" onClick={onTutup}>
+          {t('kamera.tips.ok')}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function Kamera({ id }) {
-  const situs = cariSitus(id)
+  const { t, bahasa } = useBahasa()
+  const asli = cariSitus(id)
+  const situs = teksSitus(asli, bahasa)
+
   const videoRef = useRef(null)
   const fotoLamaRef = useRef(null)
   const galeriRef = useRef(null)
   const streamRef = useRef(null)
+  const areaRef = useRef(null)
+  const bingkaiRef = useRef(null)
 
   const [status, setStatus] = useState('meminta') // meminta | aktif | galat | galeri
-  const [galat, setGalat] = useState('')
-  const [mode, setMode] = useState('tumpuk') // tumpuk | geser
-  const [nilai, setNilai] = useState(50)
+  const [kodeGalat, setKodeGalat] = useState('')
+  const [mode, setMode] = useState('tumpuk')
+  const [nilaiMode, setNilaiMode] = useState({ tumpuk: 50, geser: 50, tepi: 90 })
+  const [grid, setGrid] = useState(false)
+  const [panelTerbuka, setPanelTerbuka] = useState(true)
   const [rasio, setRasio] = useState(4 / 3)
+  const [area, setArea] = useState({ w: 0, h: 0 })
+  const [fotoSiap, setFotoSiap] = useState(false)
+  const [tepi, setTepi] = useState({ url: '', gagal: false })
   const [fotoGaleri, setFotoGaleri] = useState(null) // object URL
   const [hasil, setHasil] = useState(null) // { url, blob }
   const [sibuk, setSibuk] = useState(false)
   const [pesan, setPesan] = useState('')
+  const [tips, setTips] = useState(() => !sudahLihatTips())
+
+  const nilai = nilaiMode[mode]
+  const setNilai = (v) => setNilaiMode((m) => ({ ...m, [mode]: Math.max(0, Math.min(100, v)) }))
 
   const hentikanKamera = useCallback(() => {
-    streamRef.current?.getTracks().forEach((t) => t.stop())
+    streamRef.current?.getTracks().forEach((tr) => tr.stop())
     streamRef.current = null
   }, [])
 
   const mulaiKamera = useCallback(async () => {
     setStatus('meminta')
-    setGalat('')
+    setKodeGalat('')
     try {
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('tidak didukung')
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -59,21 +159,21 @@ export default function Kamera({ id }) {
       setStatus('aktif')
     } catch (err) {
       console.warn('Kamera:', err)
-      setGalat(pesanGalatKamera(err))
+      setKodeGalat(kodeGalatKamera(err))
       setStatus('galat')
     }
   }, [])
 
   useEffect(() => {
-    if (!situs) return
+    if (!asli) return
     mulaiKamera()
     return hentikanKamera
-  }, [situs, mulaiKamera, hentikanKamera])
+  }, [asli, mulaiKamera, hentikanKamera])
 
-  // Setelah "Foto ulang", elemen video dibuat ulang: pasang lagi stream kamera yang masih hidup.
+  // Pasang lagi stream ke elemen video bila elemennya dibuat ulang.
   useEffect(() => {
     const v = videoRef.current
-    if (!hasil && v && streamRef.current && v.srcObject !== streamRef.current) {
+    if (v && streamRef.current && v.srcObject !== streamRef.current) {
       v.srcObject = streamRef.current
       v.play().catch(() => {})
     }
@@ -82,17 +182,56 @@ export default function Kamera({ id }) {
   useEffect(() => () => fotoGaleri && URL.revokeObjectURL(fotoGaleri), [fotoGaleri])
   useEffect(() => () => hasil && URL.revokeObjectURL(hasil.url), [hasil])
 
+  // Ukuran ruang untuk bingkai (di antara bilah atas dan panel bawah).
+  useLayoutEffect(() => {
+    const el = areaRef.current
+    if (!el) return
+    // clientWidth/Height termasuk padding; bingkai harus muat di dalam area isi.
+    const ukur = () => {
+      const g = getComputedStyle(el)
+      setArea({
+        w: el.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight),
+        h: el.clientHeight - parseFloat(g.paddingTop) - parseFloat(g.paddingBottom),
+      })
+    }
+    ukur()
+    const ro = new ResizeObserver(ukur)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [hasil])
+
+  // Garis tepi dihitung sekali, saat mode "Garis tepi" pertama kali dipilih.
+  useEffect(() => {
+    if (mode !== 'tepi' || tepi.url || tepi.gagal || !fotoSiap || !fotoLamaRef.current) return
+    try {
+      setTepi({ url: buatGarisTepi(fotoLamaRef.current, { lebarMaks: 1000, ambang: 0.88 }), gagal: false })
+    } catch (err) {
+      console.warn('Garis tepi:', err)
+      setTepi({ url: '', gagal: true })
+    }
+  }, [mode, fotoSiap, tepi])
+
+  const tutupTips = useCallback(() => {
+    setTips(false)
+    try {
+      localStorage.setItem(KUNCI_TIPS, '1')
+    } catch {}
+  }, [])
+
   if (!situs) {
     return (
       <main className="isi">
-        <h1>Situs tidak ditemukan</h1>
-        <a className="tombol" href="#/">Lihat semua situs</a>
+        <h1>{t('situs.tidakDitemukan')}</h1>
+        <a className="tombol" href="#/">
+          {t('situs.lihatSemua')}
+        </a>
       </main>
     )
   }
 
   const pilihGaleri = (e) => {
     const file = e.target.files?.[0]
+    e.target.value = ''
     if (!file) return
     hentikanKamera()
     setFotoGaleri(URL.createObjectURL(file))
@@ -105,15 +244,22 @@ export default function Kamera({ id }) {
     setSibuk(true)
     setPesan('')
     try {
-      const blob = await buatKartu({ situs, fotoLamaEl: fotoLamaRef.current, kiniEl, rasio })
+      const kotak = bingkaiRef.current?.getBoundingClientRect()
+      const potongKini = kotak ? potonganTerlihat(kiniEl, kotak) : null
+      const blob = await buatKartu({
+        situs,
+        t,
+        bahasa,
+        fotoLamaEl: fotoLamaRef.current,
+        kiniEl,
+        rasio,
+        potongKini,
+      })
       setHasil({ blob, url: URL.createObjectURL(blob) })
     } catch (err) {
       console.error('Kartu:', err)
-      setPesan(
-        err?.name === 'SecurityError'
-          ? 'Foto lama belum bisa digabung karena dimuat dari server lain. Coba lagi nanti.'
-          : 'Gagal membuat kartu. Tunggu kamera siap, lalu coba lagi.',
-      )
+      setPesan(err?.name === 'SecurityError' ? t('kamera.gagalCors') : t('kamera.gagalKartu'))
+      setPanelTerbuka(true)
     } finally {
       setSibuk(false)
     }
@@ -127,79 +273,140 @@ export default function Kamera({ id }) {
     try {
       await navigator.share({
         files: [new File([hasil.blob], namaFile, { type: 'image/jpeg' })],
-        title: `${situs.nama}: Dulu & Kini`,
-        text: `${situs.nama}, dulu dan kini. #MedanDuluKini`,
+        title: t('hasil.judulBagikan', { nama: situs.nama }),
+        text: t('hasil.teksBagikan', { nama: situs.nama }),
       })
     } catch (err) {
-      if (err?.name !== 'AbortError') setPesan('Gagal membagikan. Coba unduh saja.')
+      if (err?.name !== 'AbortError') setPesan(t('hasil.gagalBagikan'))
     }
   }
 
-  const gayaOverlay =
+  const siap = status === 'aktif' || status === 'galeri'
+  const lebarBingkai = Math.max(0, Math.min(area.w, area.h * rasio))
+  const tinggiBingkai = lebarBingkai / rasio
+
+  const gayaFotoLama =
     mode === 'tumpuk'
       ? { opacity: nilai / 100 }
-      : { opacity: 1, clipPath: `inset(0 ${100 - nilai}% 0 0)` }
+      : mode === 'geser'
+        ? { opacity: 1, clipPath: `inset(0 ${100 - nilai}% 0 0)` }
+        : { opacity: 0 }
+
+  const geserDariPointer = (e) => {
+    const r = bingkaiRef.current?.getBoundingClientRect()
+    if (r) setNilai(((e.clientX - r.left) / r.width) * 100)
+  }
+
+  const labelPenggeser =
+    mode === 'tumpuk' ? t('kamera.transparansi') : mode === 'geser' ? t('kamera.batas') : t('kamera.ketebalan')
 
   return (
     <main className="kamera">
+      {status === 'galeri' ? (
+        <img ref={galeriRef} src={fotoGaleri} alt="" className="kamera-latar" />
+      ) : (
+        <video ref={videoRef} className="kamera-latar" playsInline muted autoPlay />
+      )}
+
       <div className="kamera-atas">
-        <a href={`#/situs/${situs.id}`} aria-label="Kembali">
-          ←
+        <a className="ikon-tombol" href={`#/situs/${situs.id}`} aria-label={t('kamera.kembali')}>
+          {Ikon.kembali}
         </a>
-        <span>{situs.nama}</span>
+        <span className="kamera-judul">{situs.nama}</span>
+        {siap && !hasil && (
+          <button
+            type="button"
+            className={`ikon-tombol ${grid ? 'aktif' : ''}`}
+            aria-pressed={grid}
+            aria-label={t('kamera.grid')}
+            onClick={() => setGrid((g) => !g)}
+          >
+            {Ikon.grid}
+          </button>
+        )}
+        <button type="button" className="ikon-tombol" aria-label={t('kamera.petunjuk')} onClick={() => setTips(true)}>
+          {Ikon.tanya}
+        </button>
       </div>
 
       {hasil ? (
         <section className="hasil">
-          <img src={hasil.url} alt={`Kartu Dulu & Kini: ${situs.nama}`} />
+          <img src={hasil.url} alt={t('hasil.alt', { nama: situs.nama })} />
           <div className="aksi">
             {bisaBagikan && (
-              <button className="tombol tombol-utama" onClick={bagikan}>
-                Bagikan
+              <button type="button" className="tombol tombol-utama" onClick={bagikan}>
+                {t('hasil.bagikan')}
               </button>
             )}
             <a className={`tombol ${bisaBagikan ? '' : 'tombol-utama'}`} href={hasil.url} download={namaFile}>
-              Unduh
+              {t('hasil.unduh')}
             </a>
-            <button className="tombol" onClick={() => setHasil(null)}>
-              Foto ulang
+            <button type="button" className="tombol" onClick={() => setHasil(null)}>
+              {t('hasil.ulang')}
             </button>
           </div>
-          {pesan && <p className="pesan">{pesan}</p>}
+          {pesan && (
+            <p className="pesan" role="alert">
+              {pesan}
+            </p>
+          )}
         </section>
       ) : (
         <>
-          <div className="panggung" style={{ aspectRatio: rasio, width: `min(100%, calc(70vh * ${rasio}))` }}>
-            {status === 'galeri' ? (
-              <img ref={galeriRef} src={fotoGaleri} alt="Foto dari galeri" className="lapis" />
-            ) : (
-              <video ref={videoRef} className="lapis" playsInline muted autoPlay />
-            )}
+          <div className="bingkai-area" ref={areaRef}>
             {situs.foto && (
-              <FotoLama
-                situs={situs}
-                imgRef={fotoLamaRef}
-                className="lapis lapis-lama"
-                style={gayaOverlay}
-                lebar={1600}
-                onLoad={(e) => {
-                  const { naturalWidth: w, naturalHeight: h } = e.currentTarget
-                  if (w && h) setRasio(w / h)
-                }}
-              />
+              <div
+                ref={bingkaiRef}
+                className={`bingkai mode-${mode} ${siap ? '' : 'tersembunyi'}`}
+                style={{ width: lebarBingkai, height: tinggiBingkai }}
+                onPointerDown={
+                  mode === 'geser'
+                    ? (e) => {
+                        e.currentTarget.setPointerCapture(e.pointerId)
+                        geserDariPointer(e)
+                      }
+                    : undefined
+                }
+                onPointerMove={mode === 'geser' ? (e) => e.buttons && geserDariPointer(e) : undefined}
+              >
+                <FotoLama
+                  situs={situs}
+                  imgRef={fotoLamaRef}
+                  className="lapis lapis-lama"
+                  style={gayaFotoLama}
+                  lebar={1600}
+                  onLoad={(e) => {
+                    const { naturalWidth: w, naturalHeight: h } = e.currentTarget
+                    if (w && h) setRasio(w / h)
+                    setFotoSiap(true)
+                  }}
+                />
+                {mode === 'tepi' && tepi.url && (
+                  <img src={tepi.url} alt="" className="lapis lapis-tepi" style={{ opacity: nilai / 100 }} />
+                )}
+                {mode === 'geser' && <div className="garis-geser" style={{ left: `${nilai}%` }} />}
+                {grid && <div className="grid-3" aria-hidden="true" />}
+              </div>
             )}
-            {mode === 'geser' && situs.foto && <div className="garis-geser" style={{ left: `${nilai}%` }} />}
 
-            {status === 'meminta' && <div className="tirai">Membuka kamera…</div>}
+            {status === 'meminta' && (
+              <p className="kamera-status" role="status">
+                <span className="pemutar" aria-hidden="true" /> {t('kamera.membuka')}
+              </p>
+            )}
+
             {status === 'galat' && (
-              <div className="tirai">
-                <p>{galat}</p>
+              <div className="kartu-galat" role="alert">
+                <p className="kartu-galat-judul">{t(`kamera.galat.${kodeGalat}`)}</p>
+                {kodeGalat === 'ditolak' && <p>{t('kamera.galat.ditolakLangkah')}</p>}
                 <div className="aksi">
-                  <button className="tombol" onClick={mulaiKamera}>
-                    Coba lagi
-                  </button>
+                  {kodeGalat !== 'https' && kodeGalat !== 'tidakDidukung' && (
+                    <button type="button" className="tombol" onClick={mulaiKamera}>
+                      {t('kamera.cobaLagi')}
+                    </button>
+                  )}
                   <label className="tombol tombol-utama">
-                    Pilih foto dari galeri
+                    {t('kamera.pilihGaleri')}
                     <input type="file" accept="image/*" onChange={pilihGaleri} hidden />
                   </label>
                 </div>
@@ -207,45 +414,74 @@ export default function Kamera({ id }) {
             )}
           </div>
 
-          <div className="kontrol">
-            {situs.foto ? (
-              <>
-                <div className="pilih-mode" role="group" aria-label="Mode perbandingan">
-                  <button className={mode === 'tumpuk' ? 'aktif' : ''} onClick={() => setMode('tumpuk')}>
-                    Tumpuk
-                  </button>
-                  <button className={mode === 'geser' ? 'aktif' : ''} onClick={() => setMode('geser')}>
-                    Geser
-                  </button>
-                </div>
-                <label className="penggeser">
-                  <span>{mode === 'tumpuk' ? 'Transparansi foto lama' : 'Batas dulu / kini'}</span>
-                  <input type="range" min="0" max="100" value={nilai} onChange={(e) => setNilai(+e.target.value)} />
-                </label>
-              </>
-            ) : (
-              <p className="kecil">Foto lama untuk situs ini belum ada. Anda tetap bisa memotret kondisi sekarang.</p>
-            )}
-            <p className="kecil">{situs.petunjuk}</p>
-            <div className="aksi">
-              <button
-                className="tombol tombol-utama tombol-rana"
-                onClick={ambil}
-                disabled={sibuk || !(status === 'aktif' || status === 'galeri')}
-              >
-                {sibuk ? 'Membuat kartu…' : 'Ambil & buat kartu'}
-              </button>
-              {status !== 'galat' && (
-                <label className="tombol">
-                  Dari galeri
+          {siap && (
+            <div className="panel">
+              <div id="panel-isi" className="panel-isi" hidden={!panelTerbuka}>
+                {situs.foto ? (
+                  <>
+                    <div className="pilih-mode" role="radiogroup" aria-label={t('kamera.mode')}>
+                      {MODE.map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          role="radio"
+                          aria-checked={mode === m}
+                          className={mode === m ? 'aktif' : ''}
+                          disabled={m === 'tepi' && tepi.gagal}
+                          onClick={() => setMode(m)}
+                        >
+                          {t(`kamera.mode.${m}`)}
+                        </button>
+                      ))}
+                    </div>
+                    <label className="penggeser">
+                      <span>{labelPenggeser}</span>
+                      <input type="range" min="0" max="100" value={Math.round(nilai)} onChange={(e) => setNilai(+e.target.value)} />
+                    </label>
+                  </>
+                ) : (
+                  <p className="kecil">{t('kamera.tanpaFoto')}</p>
+                )}
+                <p className="panel-petunjuk">{situs.petunjuk}</p>
+                {pesan && (
+                  <p className="pesan" role="alert">
+                    {pesan}
+                  </p>
+                )}
+              </div>
+
+              <div className="baris-rana">
+                <label className="ikon-tombol bulat" aria-label={t('kamera.galeri')} title={t('kamera.galeri')}>
+                  {Ikon.galeri}
                   <input type="file" accept="image/*" onChange={pilihGaleri} hidden />
                 </label>
-              )}
+                <button
+                  type="button"
+                  className={`rana ${sibuk ? 'sibuk' : ''}`}
+                  onClick={ambil}
+                  disabled={sibuk}
+                  aria-label={sibuk ? t('kamera.membuatKartu') : t('kamera.ambil')}
+                >
+                  <span className="rana-isi" />
+                </button>
+                <button
+                  type="button"
+                  className="ikon-tombol bulat"
+                  aria-expanded={panelTerbuka}
+                  aria-controls="panel-isi"
+                  aria-label={panelTerbuka ? t('kamera.sembunyikan') : t('kamera.tampilkan')}
+                  title={panelTerbuka ? t('kamera.sembunyikan') : t('kamera.tampilkan')}
+                  onClick={() => setPanelTerbuka((b) => !b)}
+                >
+                  {panelTerbuka ? Ikon.bawah : Ikon.atas}
+                </button>
+              </div>
             </div>
-            {pesan && <p className="pesan">{pesan}</p>}
-          </div>
+          )}
         </>
       )}
+
+      {tips && <Tips onTutup={tutupTips} />}
     </main>
   )
 }

@@ -10,16 +10,25 @@ kartu **Dulu & Kini** (foto lama di kiri, foto Anda hari ini di kanan) yang siap
 you can line up the same view, then makes a shareable then-and-now card. Built and deployed with AWS Amplify Gen 3
 and the `aws-amplify` skill from the AWS Agent Toolkit.*
 
-> Status: v0.2 (20 Des 2026). 5 situs, semuanya dengan foto lama domain publik. Dibuat untuk hackathon
+> Status: v0.3 (20 Des 2026, di branch `ui-v0.3`, live di preview). 5 situs, semuanya dengan foto lama domain
+> publik; antarmuka dwibahasa Indonesia/Inggris. Dibuat untuk hackathon
 > AWS "Amplify Your Ideas".
 
 ## Fitur
 
 - **5 situs heritage Medan**: Jalan Kesawan (2 arah), Istana Maimun, Balai Kota & Javasche Bank, Masjid Raya
   Al-Mashun. Tiap situs punya cerita, petunjuk memotret, dan tautan arah ke Google Maps.
-- **Kamera Dulu & Kini**: kamera belakang dengan foto lama ditumpuk, mode **Tumpuk** (atur transparansi) dan
-  **Geser** (garis batas dulu/kini). Bila kamera tidak bisa dibuka, pilih foto dari galeri.
-- **Kartu Dulu & Kini** (JPEG) dibuat di perangkat; bisa **Bagikan** (Web Share API) atau **Unduh**.
+- **Beranda interaktif**: penggeser dulu/kini yang bisa digeser jari, tombol **Mulai jelajah**, dan tiga langkah
+  cara kerja.
+- **Kamera Dulu & Kini (layar penuh)**: kamera belakang dengan bingkai seukuran foto lama, tiga mode
+  **Tumpuk** (atur transparansi), **Geser** (garis batas dulu/kini, bisa digeser di bingkai), dan **Garis tepi**
+  (kontur foto lama dihitung di ponsel dengan operator Sobel pada `<canvas>`, untuk menyamakan garis atap dan
+  jendela). Ada grid 3×3, tombol rana bulat di posisi jempol, panel kontrol yang bisa disembunyikan, dan petunjuk
+  singkat saat pertama dibuka. Bila izin kamera ditolak, app menampilkan langkah pemulihan dan pilihan foto galeri.
+- **Dwibahasa ID/EN**: tombol ID/EN di kepala halaman; pilihan disimpan di perangkat, kunjungan pertama
+  mengikuti bahasa peramban. Cerita, petunjuk, pertanyaan, dan teks kartu ikut diterjemahkan.
+- **Kartu Dulu & Kini** (JPEG) dibuat di perangkat dari isi bingkai yang terlihat; bisa **Bagikan** (Web Share API)
+  atau **Unduh**.
 - **Bantu kami memastikan**: arsip tidak selalu benar. Tiap situs menampilkan pertanyaan yang belum terjawab
   (misalnya: apakah gedung "Raads-Huis" di foto 1898 sama dengan Balai Kota Lama 1908?), dengan tombol
   **Kirim info** (email terisi) dan **Salin teks**.
@@ -68,11 +77,15 @@ production setelah pemilik setuju). Catatan langkah demi langkah, termasuk galat
 ## Struktur
 
 ```
-src/data/situs.js       data situs + metadata foto (sumber, lisensi, potongan IIIF, pertanyaan terbuka)
+src/data/situs.js       data situs + metadata foto (sumber, lisensi, potongan IIIF, pertanyaan terbuka, teks EN)
+src/data/teks.js        teks antarmuka Indonesia/Inggris
+src/lib/bahasa.jsx      pilihan bahasa (konteks React + localStorage)
+src/lib/garisTepi.js    garis tepi foto lama (Sobel di canvas)
 src/pages/              Beranda, Situs, Kamera, Tentang
 src/lib/kartu.js        pembuat kartu Dulu & Kini (canvas)
 src/lib/FotoLama.jsx    foto lama: file lokal -> IIIF -> placeholder
 scripts/unduh-foto.mjs  unduh potongan foto lama saat build
+public/kini/            foto "kini" untuk penggeser beranda (lihat BACA.txt)
 amplify.jsonc           konfigurasi Amplify Gen 3
 LOG-BUILD.md            catatan build dengan skill aws-amplify
 bukti/                  bukti teks untuk submisi hackathon
@@ -87,6 +100,7 @@ di lembar album, isi `region` dengan potongan IIIF `pct:x,y,lebar,tinggi` yang h
 ## Kredit dan lisensi
 
 - Kode: MIT (lihat `LICENSE`).
+- Huruf judul: Fraunces (SIL Open Font License 1.1), disajikan dari situs sendiri lewat `@fontsource/fraunces`.
 - Foto lama: koleksi Rijksmuseum Amsterdam, Public Domain Mark 1.0.
   - Carl J. Kleingrothe, 1898 atau sebelumnya: RP-F-AA3189-9, RP-F-AA3189-8, RP-F-AA3189-5.
   - Anonim, sekitar 1900–1920: RP-F-F01149-MP (menara Masjid Raya Al-Mashun).

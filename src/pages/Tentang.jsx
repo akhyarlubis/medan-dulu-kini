@@ -1,38 +1,35 @@
-import { SITUS } from '../data/situs.js'
+import { SITUS, teksSitus } from '../data/situs.js'
+import { useBahasa } from '../lib/bahasa.jsx'
 
 export default function Tentang() {
+  const { t, bahasa } = useBahasa()
   return (
-    <main className="isi">
-      <h1>Tentang Medan Dulu &amp; Kini</h1>
-      <p>
-        Medan Dulu &amp; Kini mengajak anak muda Medan melihat kotanya lewat foto lama. Datangi bangunan tua, tumpuk
-        foto arsipnya di atas kamera ponsel, cari sudut yang sama, lalu bagikan perbandingannya.
-      </p>
-      <h2>Privasi</h2>
-      <p>
-        Kamera dan foto Anda diproses di ponsel Anda sendiri. Versi ini tidak mengunggah foto ke server mana pun. Kartu
-        Dulu &amp; Kini hanya tersimpan bila Anda mengunduh atau membagikannya.
-      </p>
-      <h2>Kredit foto lama</h2>
+    <main className="isi isi-sempit">
+      <h1>{t('tentang.judul')}</h1>
+      <p>{t('tentang.isi')}</p>
+      <h2>{t('tentang.privasi')}</h2>
+      <p>{t('tentang.privasiIsi')}</p>
+      <h2>{t('tentang.kredit')}</h2>
       <ul className="kredit">
-        {SITUS.filter((s) => s.foto).map((s) => (
-          <li key={s.id}>
-            <strong>{s.nama}</strong>: “{s.foto.judulArsip}”, {s.foto.pembuat}, {s.tahunFoto}. {s.foto.koleksi},{' '}
-            {s.foto.nomor}.{' '}
-            <a href={s.foto.lisensi.url} target="_blank" rel="noreferrer">
-              {s.foto.lisensi.nama}
-            </a>
-            ,{' '}
-            <a href={s.foto.sumber} target="_blank" rel="noreferrer">
-              sumber
-            </a>
-            .
-          </li>
-        ))}
+        {SITUS.filter((s) => s.foto).map((asli) => {
+          const s = teksSitus(asli, bahasa)
+          return (
+            <li key={s.id}>
+              <strong>{s.nama}</strong>: “{s.foto.judulArsip}”, {s.foto.pembuat}, {s.tahunFoto}. {s.foto.koleksi},{' '}
+              {s.foto.nomor}.{' '}
+              <a href={s.foto.lisensi.url} target="_blank" rel="noreferrer">
+                {s.foto.lisensi.nama}
+              </a>
+              ,{' '}
+              <a href={s.foto.sumber} target="_blank" rel="noreferrer">
+                {t('tentang.sumber')}
+              </a>
+              .
+            </li>
+          )
+        })}
       </ul>
-      <p className="kecil">
-        Dibangun dengan AWS Amplify untuk hackathon “Amplify Your Ideas”. Kode sumber berlisensi MIT.
-      </p>
+      <p className="kecil">{t('tentang.kaki')}</p>
     </main>
   )
 }

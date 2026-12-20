@@ -1,0 +1,7 @@
+﻿Foto "kini" untuk perbandingan di beranda.
+
+Simpan foto Jalan Kesawan hari ini, diambil dari sudut yang sama dengan foto Kleingrothe
+(menghadap selatan), dengan nama file: kesawan-selatan.jpg
+
+Saran: JPG, lebar 1600 px, maksimal 400 KB. Beranda otomatis memakainya; selama file belum
+ada, beranda menampilkan garis tepi foto lama sebagai gantinya.
