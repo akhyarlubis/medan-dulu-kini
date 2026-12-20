@@ -79,6 +79,15 @@ AWS dipakai membangun app). Tambahkan baris baru setiap ada langkah penting.
 - URL publik untuk juri: **https://medan-dulu-kini.amplify.app** (menjawab 200; 5 situs dan 5 foto lama termuat).
 - Bukti: `bukti/10-production-live.txt`, `bukti/10b-production-live-browser.jpg`.
 
+## 20 Des 2026: repo GitHub publik + foto Kesawan
+
+- Potongan IIIF dua foto Kesawan dirapatkan (tanpa kertas album dan keterangan): selatan
+  `pct:18.67,23.56,59.92,46.48`, utara `pct:18.92,21.83,60.25,47.50`. Deploy preview `79swsmpinv` berhasil.
+- README diperbarui ke v0.2 (URL live, region us-east-1, fitur, deploy, izin, kredit foto).
+- Sebelum publik: nomor akun AWS, nama user SSO, dan ID otorisasi disamarkan di file bukti; `PANDUAN-LANGKAH.md`
+  (memuat URL portal SSO) dan gambar bukti tidak ikut repo.
+- Repo publik: https://github.com/akhyarlubis/medan-dulu-kini (commit awal `d4215f3`).
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
