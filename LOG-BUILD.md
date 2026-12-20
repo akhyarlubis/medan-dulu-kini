@@ -151,6 +151,15 @@ Akhyar bertanya apakah app sudah bisa diuji 7 mahasiswa (18.49 WIB). Pemeriksaan
 - Belum bisa diuji di sini (perlu ponsel asli): izin kamera Safari iOS, cubit dua jari, tombol Bagikan (Web Share),
   unduhan kartu di iOS, kamera belakang yang dipilih otomatis.
 
+## 20 Des 2026: persiapan uji lapangan, perubahan ditunda
+
+- Uji lapangan oleh 9 mahasiswa (semua Android/Chrome) dalam 2 kelompok: (1) Kesawan + Balai Kota/Javasche Bank,
+  (2) Masjid Raya + Istana Maimun. Mulai 09.00 WIB di lokasi, Grab difasilitasi Akhyar (anggaran Rp 200.000).
+- Usulan perbaikan sebelum rekaman (momen jepret, layar tetap menyala, jejak 2/5 situs, meter kecocokan) dibahas;
+  keputusan Akhyar (19.25 WIB): **abaikan perubahan, tunggu data dari mahasiswa**. Preview tetap ``u9fn9m1c83``.
+- Tidak ada deploy preview 08.00–12.30 WIB pada hari uji.
+- Setelah data masuk: foto hero Kesawan, isi ``titikAman``, perbaikan bug, lalu usulan bagian "Hasil dari lapangan".
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
