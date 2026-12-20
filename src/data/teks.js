@@ -90,10 +90,24 @@ export const TEKS = {
     'kamera.gagalKartu': 'Gagal membuat kartu. Tunggu kamera siap, lalu coba lagi.',
     'kamera.gagalCors': 'Foto lama belum bisa digabung karena dimuat dari server lain. Coba lagi nanti.',
     'kamera.tips.judul': 'Cara memakai kamera',
-    'kamera.tips.1': 'Berdiri kira-kira di tempat fotografer dulu berdiri.',
-    'kamera.tips.2': 'Pilih Tumpuk, Geser, atau Garis tepi, lalu gerakkan ponsel sampai garis bangunan menyatu.',
+    'kamera.tips.1': 'Cari titik aman terdekat dari tempat fotografer dulu berdiri. Jangan berdiri di badan jalan.',
+    'kamera.tips.2':
+      'Pilih Tumpuk, Geser, atau Garis tepi, lalu gerakkan ponsel sampai garis bangunan menyatu. Belum pas? Pakai Atur foto lama.',
     'kamera.tips.3': 'Tekan tombol bulat. Kartu Dulu & Kini dibuat di ponsel Anda.',
     'kamera.tips.ok': 'Mengerti',
+    'kamera.atur': 'Atur foto lama',
+    'kamera.atur.diatur': 'Atur foto lama (sudah diatur)',
+    'kamera.atur.isi': 'Seret dengan satu jari untuk menggeser. Cubit dengan dua jari untuk memperbesar dan memutar.',
+    'kamera.atur.ukuran': 'Ukuran',
+    'kamera.atur.putaran': 'Putaran',
+    'kamera.atur.kembalikan': 'Kembalikan',
+    'kamera.atur.selesai': 'Selesai',
+
+    'aman.judul': 'Utamakan keselamatan',
+    'aman.jalan':
+      'Titik asli foto ini ada di tengah jalan, yang dulu dilalui kereta kuda dan pejalan kaki. Jangan berdiri di badan jalan. Ambil dari trotoar, mundur sedikit searah jalan, lalu pakai Atur foto lama untuk merapatkan garis bangunan. Pagi hari, sebelum jalan ramai, biasanya paling aman.',
+    'aman.titik': 'Titik aman yang disarankan: {titik}',
+    'aman.singkat': 'Titik asli ada di tengah jalan. Potret dari trotoar, lalu pakai Atur foto lama.',
 
     'hasil.alt': 'Kartu Dulu & Kini: {nama}',
     'hasil.bagikan': 'Bagikan',
@@ -107,6 +121,7 @@ export const TEKS = {
     'kartu.dulu': 'DULU',
     'kartu.kini': 'KINI',
     'kartu.fotoLama': 'Foto lama',
+    'kartu.diatur': 'Foto kini diambil dari titik aman di dekat titik asli',
 
     'tentang.judul': 'Tentang Medan Dulu & Kini',
     'tentang.isi':
@@ -212,10 +227,24 @@ export const TEKS = {
     'kamera.gagalKartu': 'Could not make the card. Wait for the camera to be ready, then try again.',
     'kamera.gagalCors': 'The old photo cannot be combined yet because it comes from another server. Try again later.',
     'kamera.tips.judul': 'How to use the camera',
-    'kamera.tips.1': 'Stand roughly where the photographer once stood.',
-    'kamera.tips.2': 'Choose Overlay, Slide, or Outline, then move your phone until the building lines meet.',
+    'kamera.tips.1': 'Find a safe spot as close as possible to where the photographer once stood. Never stand in the roadway.',
+    'kamera.tips.2':
+      'Choose Overlay, Slide, or Outline, then move your phone until the building lines meet. Still off? Use Adjust old photo.',
     'kamera.tips.3': 'Press the round button. The Then & Now card is made on your phone.',
     'kamera.tips.ok': 'Got it',
+    'kamera.atur': 'Adjust old photo',
+    'kamera.atur.diatur': 'Adjust old photo (adjusted)',
+    'kamera.atur.isi': 'Drag with one finger to move it. Pinch with two fingers to zoom and rotate.',
+    'kamera.atur.ukuran': 'Size',
+    'kamera.atur.putaran': 'Rotation',
+    'kamera.atur.kembalikan': 'Reset',
+    'kamera.atur.selesai': 'Done',
+
+    'aman.judul': 'Safety first',
+    'aman.jalan':
+      'This photo was taken from the middle of the street, which back then carried horse carriages and people on foot. Never stand in the roadway. Shoot from the pavement, step back a little along the street, then use Adjust old photo to line up the buildings. Early morning, before traffic builds up, is usually safest.',
+    'aman.titik': 'Suggested safe spot: {titik}',
+    'aman.singkat': 'The original viewpoint is in the middle of the street. Shoot from the pavement, then use Adjust old photo.',
 
     'hasil.alt': 'Then & Now card: {nama}',
     'hasil.bagikan': 'Share',
@@ -229,6 +258,7 @@ export const TEKS = {
     'kartu.dulu': 'THEN',
     'kartu.kini': 'NOW',
     'kartu.fotoLama': 'Old photo',
+    'kartu.diatur': 'Now photo taken from a safe spot near the original viewpoint',
 
     'tentang.judul': 'About Medan Dulu & Kini',
     'tentang.isi':

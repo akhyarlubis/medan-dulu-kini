@@ -8,6 +8,8 @@
 // koordinat   : PERKIRAAN, wajib dicek di lapangan sebelum uji relawan.
 // verifikasi  : pertanyaan yang belum terjawab, ditampilkan sebagai ajakan "Bantu kami memastikan".
 // tahunSingkat: tahun foto untuk lencana dan kartu.
+// titikAman   : titik memotret yang aman hasil survei lapangan (null = belum disurvei).
+// titikDiJalan: titik asli fotografer ada di badan jalan; app menampilkan catatan keselamatan.
 // en          : terjemahan Inggris dari kolom teks (tanpa fakta tambahan).
 
 const RIJKS_LISENSI = {
@@ -18,6 +20,8 @@ const RIJKS_LISENSI = {
 export const SITUS = [
   {
     id: 'kesawan-selatan',
+    titikDiJalan: true, // fotografer berdiri di tengah jalan; tampilkan catatan keselamatan
+    titikAman: null, // diisi dari survei mahasiswa, mis. { keterangan: '...', en: '...', lat, lng }
     nama: 'Jalan Kesawan (arah selatan)',
     namaKini: 'Jl. Ahmad Yani, Kesawan',
     tahunFoto: '1898 atau sebelumnya',
@@ -53,6 +57,8 @@ export const SITUS = [
   },
   {
     id: 'kesawan-utara',
+    titikDiJalan: true, // fotografer berdiri di tengah jalan; tampilkan catatan keselamatan
+    titikAman: null, // diisi dari survei mahasiswa, mis. { keterangan: '...', en: '...', lat, lng }
     nama: 'Jalan Kesawan (arah utara)',
     namaKini: 'Jl. Ahmad Yani, Kesawan',
     tahunFoto: '1898 atau sebelumnya',

@@ -156,6 +156,8 @@ h3 { font-size: 1.15rem; }
 .catatan { background: #fff7e8; border-left: 4px solid var(--emas); padding: 14px 16px;
   border-radius: 10px; margin-top: 24px; }
 .catatan ul { margin: 6px 0 0; padding-left: 20px; }
+.catatan-aman { background: #fbeee9; border-left-color: var(--merah); margin-top: 8px; }
+.catatan-aman p { margin: 6px 0 0; }
 .kredit li { margin-bottom: 10px; }
 
 /* ===== Kamera (layar penuh) ===== */
@@ -181,6 +183,20 @@ h3 { font-size: 1.15rem; }
 .bingkai.mode-geser { touch-action: none; cursor: ew-resize; }
 .lapis { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lapis-lama { pointer-events: none; transition: opacity 0.05s; }
+.lapis-potong, .lapis-atur { pointer-events: none; }
+.lapis-atur { transform-origin: 50% 50%; }
+.bingkai { overflow: hidden; }
+.bingkai.sedang-atur { touch-action: none; cursor: move; outline: 2px dashed var(--emas); }
+.tombol-atur { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 2px 0 4px; padding: 6px 14px;
+  border: 1.5px solid rgba(243, 234, 217, 0.45); border-radius: 99px; background: transparent; color: var(--krem);
+  font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.tombol-atur.diatur { border-color: var(--emas); color: var(--emas); }
+.panel-atur-judul { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--emas); }
+.aksi-rapat { margin: 8px 0 2px; }
+.aksi-rapat .tombol { min-height: 42px; border-color: var(--krem); color: var(--krem); }
+.aksi-rapat .tombol-utama { background: var(--emas); border-color: var(--emas); color: var(--coklat); }
+.panel-aman { margin: 6px 0 0; padding: 6px 10px; border-radius: 8px; background: rgba(164, 71, 47, 0.35);
+  font-size: 0.85rem; color: var(--krem); }
 .lapis-tepi { pointer-events: none; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
 .garis-geser { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px;
   background: var(--emas); box-shadow: 0 0 6px rgba(0, 0, 0, 0.6); pointer-events: none; }

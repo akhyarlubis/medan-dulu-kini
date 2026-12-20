@@ -114,6 +114,26 @@ Dikerjakan di branch `ui-v0.3`; `main` dan production tidak berubah.
   Bukti: `bukti/12*-sebelum-*.jpg`, `bukti/13*-*.jpg` (gambar, tidak ikut repo), `bukti/13l-deploy-preview-ui-v03.txt`.
 - Production menunggu "ya" dari Akhyar.
 
+## 20 Des 2026: titik aman + "Atur foto lama"
+
+Akhyar mencatat bahwa titik asli foto Kesawan ada di tengah jalan, lalu menyetujui usulan 1–3 ("kerjakan", 17.06 WIB).
+
+- **Keselamatan**: petunjuk kamera kini "Cari titik aman terdekat ... Jangan berdiri di badan jalan" (muncul sekali saat
+  kamera pertama dibuka). Situs dengan `titikDiJalan: true` (dua foto Kesawan) menampilkan kotak "Utamakan
+  keselamatan" di halaman situs dan peringatan singkat di panel kamera, termasuk saran memotret pagi hari.
+  Kolom baru `titikAman` per situs (masih `null`) untuk diisi dari survei mahasiswa.
+- **Atur foto lama**: di kamera, foto lama bisa digeser (satu jari), diperbesar dan diputar (dua jari), atau lewat
+  slider Ukuran (40–300%) dan Putaran (±30°); tombol Kembalikan dan Selesai. Berlaku di mode Tumpuk, Geser, dan
+  Garis tepi (potongan Geser tetap tegak karena dipasang di wadah terpisah).
+- **Kartu**: panel KINI menggambar kamera dengan transformasi kebalikan (`gambarKini` di `src/lib/kartu.js`), jadi
+  kedua panel tetap sejajar seperti di layar. Bila foto lama diatur, kartu memuat label jujur "Foto kini diambil dari
+  titik aman di dekat titik asli" (ID/EN).
+- Uji 375 px dengan kamera simulasi; gerakan diuji dengan event pointer sintetis (geser 30 px = 8,45%, cubit 100→130 px
+  = 130%, putar 5°). Galat yang ditemukan: halaman crash saat membuka Atur (pegangan dipakai sebelum dideklarasikan),
+  sudah diperbaiki.
+- Deploy preview `eaidh7hac3` berhasil (6.6 s). Bukti: `bukti/14a`–`14e` (gambar), `bukti/14f-deploy-preview-titik-aman.txt`.
+- Production menunggu "ya, production v0.3".
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).

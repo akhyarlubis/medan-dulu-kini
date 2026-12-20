@@ -50,6 +50,18 @@ export default function Situs({ id }) {
         </a>
       </div>
 
+      {situs.titikDiJalan && (
+        <aside className="catatan catatan-aman" aria-labelledby="aman-judul">
+          <strong id="aman-judul">
+            <span aria-hidden="true">⚠</span> {t('aman.judul')}
+          </strong>
+          <p>{t('aman.jalan')}</p>
+          {situs.titikAman?.keterangan && (
+            <p>{t('aman.titik', { titik: bahasa === 'en' && situs.titikAman.en ? situs.titikAman.en : situs.titikAman.keterangan })}</p>
+          )}
+        </aside>
+      )}
+
       <section>
         <h2>{t('situs.ceritanya')}</h2>
         <p>{situs.cerita}</p>

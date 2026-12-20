@@ -25,6 +25,9 @@ and the `aws-amplify` skill from the AWS Agent Toolkit.*
   (kontur foto lama dihitung di ponsel dengan operator Sobel pada `<canvas>`, untuk menyamakan garis atap dan
   jendela). Ada grid 3×3, tombol rana bulat di posisi jempol, panel kontrol yang bisa disembunyikan, dan petunjuk
   singkat saat pertama dibuka. Bila izin kamera ditolak, app menampilkan langkah pemulihan dan pilihan foto galeri.
+- **Titik aman + Atur foto lama**: bila titik asli fotografer ada di badan jalan (Kesawan), app memberi catatan
+  keselamatan dan pengguna memotret dari trotoar. Foto lama bisa digeser, dicubit-perbesar, dan diputar sampai
+  sejajar; kartu mengikuti posisi itu dan diberi label jujur "diambil dari titik aman di dekat titik asli".
 - **Dwibahasa ID/EN**: tombol ID/EN di kepala halaman; pilihan disimpan di perangkat, kunjungan pertama
   mengikuti bahasa peramban. Cerita, petunjuk, pertanyaan, dan teks kartu ikut diterjemahkan.
 - **Kartu Dulu & Kini** (JPEG) dibuat di perangkat dari isi bingkai yang terlihat; bisa **Bagikan** (Web Share API)

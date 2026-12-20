@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cariSitus, teksSitus } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
-import { buatKartu, potonganTerlihat } from '../lib/kartu.js'
+import { ATUR_AWAL, buatKartu, geometriTerlihat, sudahDiatur } from '../lib/kartu.js'
 import { buatGarisTepi } from '../lib/garisTepi.js'
 import { useBahasa } from '../lib/bahasa.jsx'
 
 const KUNCI_TIPS = 'mdk-tips-kamera-v1'
 const MODE = ['tumpuk', 'geser', 'tepi']
+
+function batasiAtur(a) {
+  const jepit = (v, min, maks) => Math.max(min, Math.min(maks, v))
+  return { x: jepit(a.x, -1, 1), y: jepit(a.y, -1, 1), s: jepit(a.s, 0.4, 3), r: jepit(a.r, -30, 30) }
+}
 
 function kodeGalatKamera(err) {
   if (!window.isSecureContext) return 'https'
@@ -57,6 +62,11 @@ const Ikon = {
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <circle cx="9" cy="10" r="2" />
       <path d="M3 18l5-5 4 4 3-3 6 6" />
+    </svg>
+  ),
+  atur: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
     </svg>
   ),
   atas: (
@@ -133,6 +143,12 @@ export default function Kamera({ id }) {
   const [sibuk, setSibuk] = useState(false)
   const [pesan, setPesan] = useState('')
   const [tips, setTips] = useState(() => !sudahLihatTips())
+  const [atur, setAtur] = useState(ATUR_AWAL) // posisi foto lama: geser x/y (bagian bingkai), skala, putaran (derajat)
+  const [modeAtur, setModeAtur] = useState(false)
+  const aturRef = useRef(atur)
+  aturRef.current = atur
+  const penunjuk = useRef(new Map())
+  const awalGerak = useRef(null)
 
   const nilai = nilaiMode[mode]
   const setNilai = (v) => setNilaiMode((m) => ({ ...m, [mode]: Math.max(0, Math.min(100, v)) }))
@@ -245,7 +261,7 @@ export default function Kamera({ id }) {
     setPesan('')
     try {
       const kotak = bingkaiRef.current?.getBoundingClientRect()
-      const potongKini = kotak ? potonganTerlihat(kiniEl, kotak) : null
+      const geometriKini = kotak ? geometriTerlihat(kiniEl, kotak) : null
       const blob = await buatKartu({
         situs,
         t,
@@ -253,7 +269,8 @@ export default function Kamera({ id }) {
         fotoLamaEl: fotoLamaRef.current,
         kiniEl,
         rasio,
-        potongKini,
+        geometriKini,
+        atur,
       })
       setHasil({ blob, url: URL.createObjectURL(blob) })
     } catch (err) {
@@ -285,17 +302,75 @@ export default function Kamera({ id }) {
   const lebarBingkai = Math.max(0, Math.min(area.w, area.h * rasio))
   const tinggiBingkai = lebarBingkai / rasio
 
-  const gayaFotoLama =
-    mode === 'tumpuk'
-      ? { opacity: nilai / 100 }
-      : mode === 'geser'
-        ? { opacity: 1, clipPath: `inset(0 ${100 - nilai}% 0 0)` }
-        : { opacity: 0 }
+  const gayaFotoLama = mode === 'tumpuk' ? { opacity: nilai / 100 } : mode === 'geser' ? { opacity: 1 } : { opacity: 0 }
+  // Potongan "Geser" dipasang di wadah yang tidak ikut diatur, supaya batasnya tetap tegak di bingkai.
+  const gayaPotong = mode === 'geser' ? { clipPath: `inset(0 ${100 - nilai}% 0 0)` } : undefined
+  const gayaAtur = { transform: `translate(${atur.x * 100}%, ${atur.y * 100}%) rotate(${atur.r}deg) scale(${atur.s})` }
+  const diatur = sudahDiatur(atur)
+
+  // Gerakan "Atur foto lama": satu jari menggeser, dua jari memperbesar dan memutar.
+  const catatAwalGerak = () => {
+    awalGerak.current = { atur: aturRef.current, titik: [...penunjuk.current.values()] }
+  }
+  const aturMulai = (e) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {}
+    penunjuk.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    catatAwalGerak()
+  }
+  const aturGerak = (e) => {
+    if (!penunjuk.current.has(e.pointerId)) return
+    penunjuk.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const awal = awalGerak.current
+    const kotak = bingkaiRef.current?.getBoundingClientRect()
+    if (!awal || !kotak) return
+    const kini = [...penunjuk.current.values()]
+    if (kini.length === 1 && awal.titik.length === 1) {
+      setAtur(
+        batasiAtur({
+          ...awal.atur,
+          x: awal.atur.x + (kini[0].x - awal.titik[0].x) / kotak.width,
+          y: awal.atur.y + (kini[0].y - awal.titik[0].y) / kotak.height,
+        }),
+      )
+    } else if (kini.length >= 2 && awal.titik.length >= 2) {
+      const [p0, p1] = kini
+      const [q0, q1] = awal.titik
+      const jarak = Math.hypot(p1.x - p0.x, p1.y - p0.y)
+      const jarak0 = Math.hypot(q1.x - q0.x, q1.y - q0.y) || 1
+      const sudut = Math.atan2(p1.y - p0.y, p1.x - p0.x) - Math.atan2(q1.y - q0.y, q1.x - q0.x)
+      setAtur(
+        batasiAtur({
+          x: awal.atur.x + ((p0.x + p1.x) / 2 - (q0.x + q1.x) / 2) / kotak.width,
+          y: awal.atur.y + ((p0.y + p1.y) / 2 - (q0.y + q1.y) / 2) / kotak.height,
+          s: (awal.atur.s * jarak) / jarak0,
+          r: awal.atur.r + (sudut * 180) / Math.PI,
+        }),
+      )
+    }
+  }
+  const aturSelesai = (e) => {
+    penunjuk.current.delete(e.pointerId)
+    catatAwalGerak()
+  }
 
   const geserDariPointer = (e) => {
     const r = bingkaiRef.current?.getBoundingClientRect()
     if (r) setNilai(((e.clientX - r.left) / r.width) * 100)
   }
+
+  const pegangan = modeAtur
+    ? { onPointerDown: aturMulai, onPointerMove: aturGerak, onPointerUp: aturSelesai, onPointerCancel: aturSelesai }
+    : mode === 'geser'
+      ? {
+          onPointerDown: (e) => {
+            e.currentTarget.setPointerCapture(e.pointerId)
+            geserDariPointer(e)
+          },
+          onPointerMove: (e) => e.buttons && geserDariPointer(e),
+        }
+      : {}
 
   const labelPenggeser =
     mode === 'tumpuk' ? t('kamera.transparansi') : mode === 'geser' ? t('kamera.batas') : t('kamera.ketebalan')
@@ -357,33 +432,29 @@ export default function Kamera({ id }) {
             {situs.foto && (
               <div
                 ref={bingkaiRef}
-                className={`bingkai mode-${mode} ${siap ? '' : 'tersembunyi'}`}
+                className={`bingkai mode-${mode} ${modeAtur ? 'sedang-atur' : ''} ${siap ? '' : 'tersembunyi'}`}
                 style={{ width: lebarBingkai, height: tinggiBingkai }}
-                onPointerDown={
-                  mode === 'geser'
-                    ? (e) => {
-                        e.currentTarget.setPointerCapture(e.pointerId)
-                        geserDariPointer(e)
-                      }
-                    : undefined
-                }
-                onPointerMove={mode === 'geser' ? (e) => e.buttons && geserDariPointer(e) : undefined}
+                {...pegangan}
               >
-                <FotoLama
-                  situs={situs}
-                  imgRef={fotoLamaRef}
-                  className="lapis lapis-lama"
-                  style={gayaFotoLama}
-                  lebar={1600}
-                  onLoad={(e) => {
-                    const { naturalWidth: w, naturalHeight: h } = e.currentTarget
-                    if (w && h) setRasio(w / h)
-                    setFotoSiap(true)
-                  }}
-                />
-                {mode === 'tepi' && tepi.url && (
-                  <img src={tepi.url} alt="" className="lapis lapis-tepi" style={{ opacity: nilai / 100 }} />
-                )}
+                <div className="lapis lapis-potong" style={gayaPotong}>
+                  <div className="lapis lapis-atur" style={gayaAtur}>
+                    <FotoLama
+                      situs={situs}
+                      imgRef={fotoLamaRef}
+                      className="lapis lapis-lama"
+                      style={gayaFotoLama}
+                      lebar={1600}
+                      onLoad={(e) => {
+                        const { naturalWidth: w, naturalHeight: h } = e.currentTarget
+                        if (w && h) setRasio(w / h)
+                        setFotoSiap(true)
+                      }}
+                    />
+                    {mode === 'tepi' && tepi.url && (
+                      <img src={tepi.url} alt="" className="lapis lapis-tepi" style={{ opacity: nilai / 100 }} />
+                    )}
+                  </div>
+                </div>
                 {mode === 'geser' && <div className="garis-geser" style={{ left: `${nilai}%` }} />}
                 {grid && <div className="grid-3" aria-hidden="true" />}
               </div>
@@ -417,7 +488,47 @@ export default function Kamera({ id }) {
           {siap && (
             <div className="panel">
               <div id="panel-isi" className="panel-isi" hidden={!panelTerbuka}>
-                {situs.foto ? (
+                {situs.foto && modeAtur ? (
+                  <div className="panel-atur" role="group" aria-label={t('kamera.atur')}>
+                    <p className="panel-atur-judul">
+                      {Ikon.atur} {t('kamera.atur')}
+                    </p>
+                    <p className="panel-petunjuk">{t('kamera.atur.isi')}</p>
+                    <label className="penggeser">
+                      <span>
+                        {t('kamera.atur.ukuran')}: {Math.round(atur.s * 100)}%
+                      </span>
+                      <input
+                        type="range"
+                        min="40"
+                        max="300"
+                        value={Math.round(atur.s * 100)}
+                        onChange={(e) => setAtur((a) => batasiAtur({ ...a, s: +e.target.value / 100 }))}
+                      />
+                    </label>
+                    <label className="penggeser">
+                      <span>
+                        {t('kamera.atur.putaran')}: {atur.r.toFixed(1)}°
+                      </span>
+                      <input
+                        type="range"
+                        min="-30"
+                        max="30"
+                        step="0.5"
+                        value={atur.r}
+                        onChange={(e) => setAtur((a) => batasiAtur({ ...a, r: +e.target.value }))}
+                      />
+                    </label>
+                    <div className="aksi aksi-rapat">
+                      <button type="button" className="tombol" onClick={() => setAtur(ATUR_AWAL)} disabled={!diatur}>
+                        {t('kamera.atur.kembalikan')}
+                      </button>
+                      <button type="button" className="tombol tombol-utama" onClick={() => setModeAtur(false)}>
+                        {t('kamera.atur.selesai')}
+                      </button>
+                    </div>
+                  </div>
+                ) : situs.foto ? (
                   <>
                     <div className="pilih-mode" role="radiogroup" aria-label={t('kamera.mode')}>
                       {MODE.map((m) => (
@@ -438,11 +549,26 @@ export default function Kamera({ id }) {
                       <span>{labelPenggeser}</span>
                       <input type="range" min="0" max="100" value={Math.round(nilai)} onChange={(e) => setNilai(+e.target.value)} />
                     </label>
+                    <button
+                      type="button"
+                      className={`tombol-atur ${diatur ? 'diatur' : ''}`}
+                      onClick={() => {
+                        setModeAtur(true)
+                        setPanelTerbuka(true)
+                      }}
+                    >
+                      {Ikon.atur} {diatur ? t('kamera.atur.diatur') : t('kamera.atur')}
+                    </button>
                   </>
                 ) : (
                   <p className="kecil">{t('kamera.tanpaFoto')}</p>
                 )}
-                <p className="panel-petunjuk">{situs.petunjuk}</p>
+                {!modeAtur && situs.titikDiJalan && (
+                  <p className="panel-aman">
+                    <span aria-hidden="true">⚠</span> {t('aman.singkat')}
+                  </p>
+                )}
+                {!modeAtur && <p className="panel-petunjuk">{situs.petunjuk}</p>}
                 {pesan && (
                   <p className="pesan" role="alert">
                     {pesan}

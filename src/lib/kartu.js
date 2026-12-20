@@ -10,38 +10,57 @@ export function ukuranSumber(el) {
 }
 
 /**
- * Bagian sumber (dalam piksel asli video/gambar) yang tampak di dalam kotak `kotak` di layar,
- * untuk elemen yang ditampilkan dengan object-fit: cover. Dengan ini kartu memuat persis
- * apa yang pengguna lihat di dalam bingkai, bukan potongan tengah yang ditebak.
+ * Letak elemen kamera/galeri (object-fit: cover) relatif terhadap bingkai di layar, dalam piksel layar.
+ * Dipakai untuk menggambar panel KINI persis seperti yang terlihat di bingkai, termasuk saat foto lama
+ * digeser, diperbesar, atau diputar dengan "Atur foto lama".
  */
-export function potonganTerlihat(el, kotak) {
+export function geometriTerlihat(el, kotak) {
   const { w: sw, h: sh } = ukuranSumber(el)
   const r = el.getBoundingClientRect()
-  if (!sw || !sh || !r.width || !r.height) return null
+  if (!sw || !sh || !r.width || !r.height || !kotak?.width) return null
   const s = Math.max(r.width / sw, r.height / sh)
-  const kiri = r.left + (r.width - sw * s) / 2
-  const atas = r.top + (r.height - sh * s) / 2
-  let x = (kotak.left - kiri) / s
-  let y = (kotak.top - atas) / s
-  let w = kotak.width / s
-  let h = kotak.height / s
-  x = Math.max(0, x)
-  y = Math.max(0, y)
-  w = Math.min(sw - x, w)
-  h = Math.min(sh - y, h)
-  return w > 0 && h > 0 ? { x, y, w, h } : null
+  return {
+    fw: kotak.width,
+    fh: kotak.height,
+    x: r.left + (r.width - sw * s) / 2 - kotak.left,
+    y: r.top + (r.height - sh * s) / 2 - kotak.top,
+    w: sw * s,
+    h: sh * s,
+  }
+}
+
+export const ATUR_AWAL = { x: 0, y: 0, s: 1, r: 0 }
+export function sudahDiatur(a) {
+  return Math.abs(a.x) > 0.002 || Math.abs(a.y) > 0.002 || Math.abs(a.s - 1) > 0.005 || Math.abs(a.r) > 0.2
+}
+
+// Panel KINI: bagian kamera yang berada di bawah foto lama (setelah diatur), dipetakan ke panel.
+// Foto lama di layar: titik u di bingkai tampil di f = pusat + T + s·R(r)·(u - pusat).
+// Di sini dibalik: panel menampilkan kamera di f untuk setiap u, jadi kedua panel kartu sejajar.
+function gambarKini(ctx, el, X, Y, W, H, g, atur) {
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(X, Y, W, H)
+  ctx.clip()
+  ctx.fillStyle = '#120e0a'
+  ctx.fillRect(X, Y, W, H)
+  if (!g) {
+    gambarCover(ctx, el, X, Y, W, H)
+  } else {
+    const a = atur || ATUR_AWAL
+    ctx.translate(X + W / 2, Y + H / 2)
+    ctx.scale(W / g.fw, H / g.fh)
+    ctx.scale(1 / a.s, 1 / a.s)
+    ctx.rotate((-a.r * Math.PI) / 180)
+    ctx.translate(-a.x * g.fw, -a.y * g.fh)
+    ctx.translate(-g.fw / 2, -g.fh / 2)
+    ctx.drawImage(el, g.x, g.y, g.w, g.h)
+  }
+  ctx.restore()
 }
 
 // Gambar sumber ke kotak tujuan dengan mode "cover" (dipotong tengah).
-function gambarCover(ctx, el, x, y, w, h, potong) {
-  if (potong) {
-    // Potongan dari layar mungkin sedikit beda rasio karena pembulatan: tetap isi penuh panel.
-    const skala = Math.max(w / potong.w, h / potong.h)
-    const cw = w / skala
-    const ch = h / skala
-    ctx.drawImage(el, potong.x + (potong.w - cw) / 2, potong.y + (potong.h - ch) / 2, cw, ch, x, y, w, h)
-    return
-  }
+function gambarCover(ctx, el, x, y, w, h) {
   const { w: sw, h: sh } = ukuranSumber(el)
   if (!sw || !sh) throw new Error('Gambar belum siap')
   const skala = Math.max(w / sw, h / sh)
@@ -66,9 +85,10 @@ function tulis(ctx, teks, x, y, { ukuran = 28, tebal = false, warna = '#f3ead9',
  * @param {HTMLImageElement} p.fotoLamaEl
  * @param {HTMLVideoElement|HTMLImageElement} p.kiniEl
  * @param {number} p.rasio       rasio lebar/tinggi foto lama
- * @param {{x,y,w,h}} [p.potongKini] bagian kamera yang tampak di bingkai (lihat potonganTerlihat)
+ * @param {object} [p.geometriKini] letak kamera terhadap bingkai (lihat geometriTerlihat)
+ * @param {{x,y,s,r}} [p.atur] posisi foto lama dari "Atur foto lama"
  */
-export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, potongKini }) {
+export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, geometriKini, atur }) {
   // Pastikan huruf judul sudah dimuat sebelum digambar di kanvas.
   try {
     await document.fonts?.load(`700 40px ${HURUF_JUDUL}`)
@@ -103,7 +123,7 @@ export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, p
     tulis(ctx, t('foto.dicari'), xKiri + panelW / 2, atas + panelH / 2, { ukuran: 32, rata: 'center' })
   }
   // Panel KINI
-  gambarCover(ctx, kiniEl, xKanan, atas, panelW, panelH, potongKini)
+  gambarKini(ctx, kiniEl, xKanan, atas, panelW, panelH, geometriKini, atur)
 
   const label = (teks, x) => {
     ctx.font = `700 26px ${HURUF_ISI}`
@@ -124,6 +144,10 @@ export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, p
     ? `${t('kartu.fotoLama')}: ${situs.foto.pembuat} / ${situs.foto.koleksi} (${situs.foto.lisensi.nama})`
     : `${t('kartu.fotoLama')}: ${t('foto.belumAda')}`
   tulis(ctx, kredit, pad, atas + panelH + 50, { ukuran: 24, warna: '#d9ccb4' })
+  // Label jujur: foto lama digeser/diperbesar karena titik asli tidak bisa (atau tidak aman) didatangi.
+  if (atur && sudahDiatur(atur)) {
+    tulis(ctx, t('kartu.diatur'), W - pad, atas + panelH + 50, { ukuran: 22, warna: '#c8a26b', rata: 'right' })
+  }
   tulis(ctx, `${situs.namaKini} · #MedanDuluKini`, pad, atas + panelH + 86, { ukuran: 24, warna: '#d9ccb4' })
 
   return new Promise((resolve, reject) => {

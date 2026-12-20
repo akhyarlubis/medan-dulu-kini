@@ -1,0 +1,18 @@
+﻿Bukti 14f - deploy preview: titik aman + Atur foto lama (branch ui-v0.3)
+Waktu mulai: 2026-12-20 17.12.34 +07:00
+Perintah: aws amplifygen3 deploy --env preview --region us-east-1
+
+Deploying to App "medan-dulu-kini"
+-> Uploading files
+OK Files uploaded in 11s
+
+DeploymentID eaidh7hac3 created in Environment preview!
+  Visit:    https://preview-h535--medan-dulu-kini.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/medan-dulu-kini/deployments/preview/eaidh7hac3
+  -> In progress...
+  OK Built in 2.8s
+  OK Deployed in 1.2s
+  OK Deployment succeeded! (6.6s)
+OK https://preview-h535--medan-dulu-kini.amplify.app answers 200 after 5s
+The change reaches all visitors in about 5 to 10 seconds.
+exit=0
