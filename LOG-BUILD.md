@@ -166,6 +166,7 @@ Akhyar bertanya apakah app sudah bisa diuji 7 mahasiswa (18.49 WIB). Pemeriksaan
 - Mahasiswa sudah kembali dari lapangan; tidak ada kunjungan ulang (biaya). Gunakan data yang ada.
 - Folder Drive pengumpulan: akses link kini Editor, tetapi subfolder ``1_Kesawan_BalaiKota`` dan ``2_Masjid_Istana``
   masih kosong saat dicek (07.30 WIB).
+- Akhyar (07.26 WIB): mahasiswa setuju (izin pemakaian foto/video dan nama sebagai kontributor).
 - Cadangan foto "kini" bila foto mahasiswa tidak tersedia: Wikimedia Commons ``File:Kesawan_street.jpg``
   (Ben Bland, 2013, CC BY 2.0), menunggu persetujuan Akhyar.
 
