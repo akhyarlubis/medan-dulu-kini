@@ -170,6 +170,24 @@ Akhyar bertanya apakah app sudah bisa diuji 7 mahasiswa (18.49 WIB). Pemeriksaan
 - Cadangan foto "kini" bila foto mahasiswa tidak tersedia: Wikimedia Commons ``File:Kesawan_street.jpg``
   (Ben Bland, 2013, CC BY 2.0), menunggu persetujuan Akhyar.
 
+## 22 Des 2026: hasil uji lapangan masuk ke app
+
+Akhyar: "kegiatan mahasiswa sudah dilakukan ... lakukan rekomendasi kamu selanjutnya" dan "ya setuju lanjutkan" (07.28 WIB),
+untuk preview saja. Kartu dari Drive (diunggah 21 Des oleh akun mahasiswa) disalin ke ``lapangan/`` (tidak di-commit).
+
+- **Hero beranda** kini Balai Kota & Javasche Bank: foto 1898 vs panel KINI kartu mahasiswa (rasio panel 1,651 = rasio
+  foto lama 1,653, jadi sejajar). Empat plat nomor disamarkan. ``public/kini/balai-kota-lama.jpg`` 900x545, 119 KB.
+- **Bagian "Hasil uji lapangan"**: 4 kartu (Balai Kota, Kesawan utara, Masjid Raya, Istana Maimun), kredit
+  "mahasiswa UNPAB, Kelompok 1/2" (nama menyusul). Wajah dua pengunjung dan orang lain di kartu Masjid Raya serta plat
+  nomor disamarkan. Versi kecil 760 px (37–64 KB) lewat ``srcset``, versi 1280 px saat diketuk.
+- **Istana Maimun**: catatan "Kondisi terkini: sedang direnovasi (Desember 2026)", ID/EN.
+- **Kesawan selatan**: kartu mahasiswa memperlihatkan jalan samping yang sempit, bukan jalan utama; petunjuk titik berdiri
+  diperjelas (jalan utama lebar, dekat persimpangan, patokan gedung berserambi tiang di kiri dan gedung sudut di kanan).
+  Kartu ini tidak dipakai di galeri.
+- Uji 360 px dan desktop, ID dan EN, konsol tanpa galat.
+- Deploy preview **tertunda**: sesi AWS SSO kedaluwarsa (exit 253). Menunggu Akhyar menjalankan ``aws sso login``.
+- Bukti: ``bukti/16a``–``16d``.
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).

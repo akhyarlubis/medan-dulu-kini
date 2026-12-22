@@ -288,3 +288,12 @@ h3 { font-size: 1.15rem; }
   .hasil img { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); margin: 0 auto; }
   .hasil .aksi { justify-content: center; margin-top: 8px; }
 }
+
+/* Hasil uji lapangan (kartu buatan mahasiswa) */
+.bagian-lapangan { margin: 36px 0; }
+.galeri-lapangan { list-style: none; margin: 14px 0 8px; padding: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.galeri-lapangan figure { margin: 0; }
+.galeri-lapangan img { display: block; width: 100%; height: auto; border-radius: 10px; background: #2b2118;
+  box-shadow: 0 4px 18px rgba(43, 33, 24, 0.18); }
+.galeri-lapangan figcaption { margin-top: 6px; }

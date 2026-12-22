@@ -62,6 +62,13 @@ export default function Situs({ id }) {
         </aside>
       )}
 
+      {situs.kondisi && (
+        <aside className="catatan" aria-labelledby="kondisi-judul">
+          <strong id="kondisi-judul">{t('situs.kondisi')}</strong>
+          <p>{situs.kondisi}</p>
+        </aside>
+      )}
+
       <section>
         <h2>{t('situs.ceritanya')}</h2>
         <p>{situs.cerita}</p>

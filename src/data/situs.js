@@ -10,6 +10,7 @@
 // tahunSingkat: tahun foto untuk lencana dan kartu.
 // titikAman   : titik memotret yang aman hasil survei lapangan (null = belum disurvei).
 // titikDiJalan: titik asli fotografer ada di badan jalan; app menampilkan catatan keselamatan.
+// kondisi     : catatan kondisi terkini dari uji lapangan (opsional), mis. renovasi.
 // en          : terjemahan Inggris dari kolom teks (tanpa fakta tambahan).
 
 const RIJKS_LISENSI = {
@@ -29,7 +30,8 @@ export const SITUS = [
       'Kesawan adalah jalan dagang tertua di pusat Medan. Deretan ruko dan kantor dagang di sini dulu jadi wajah kota.',
     cerita:
       'Pada akhir abad ke-19, Kesawan ramai oleh toko, kantor dagang, kereta kuda, dan pejalan kaki. Sebagian ruko lama masih berdiri hari ini, berdampingan dengan bangunan baru. Coba berdiri di tengah trotoar dan arahkan kamera ke selatan, lalu cari garis atap yang sama.',
-    petunjuk: 'Berdiri di sisi jalan, menghadap ke selatan. Cocokkan garis atap ruko di kiri dan kanan.',
+    petunjuk:
+      'Foto ini diambil di jalan utama yang lebar (Jl. Ahmad Yani), dari dekat sebuah persimpangan, menghadap ke selatan. Jangan memotret dari jalan samping yang sempit. Patokan: gedung dua lantai berserambi tiang besar di kiri, dan gedung sudut di kanan. Berdiri di trotoar sudut persimpangan, lalu cocokkan garis atap di kedua sisi.',
     koordinat: { lat: 3.5868, lng: 98.6796 },
     foto: {
       iiif: 'zbeFp',
@@ -51,7 +53,8 @@ export const SITUS = [
         'Kesawan is the oldest trading street in central Medan. Its rows of shophouses and trading offices were once the face of the city.',
       cerita:
         'In the late 19th century, Kesawan was busy with shops, trading offices, horse carriages, and people on foot. Some of the old shophouses still stand today, next to newer buildings. Try standing in the middle of the pavement, point your camera south, and look for the same rooflines.',
-      petunjuk: 'Stand at the side of the street, facing south. Match the rooflines of the shophouses on the left and right.',
+      petunjuk:
+        'This photo was taken on the wide main street (Jl. Ahmad Yani), near a crossroads, facing south. Do not shoot from a narrow side street. Landmarks: a two-storey building with a large columned porch on the left, and a corner building on the right. Stand on the pavement at the corner of the crossroads, then match the rooflines on both sides.',
       verifikasi: ['Where exactly did the photographer stand? Which shophouses in the photo are still standing?'],
     },
   },
@@ -99,6 +102,8 @@ export const SITUS = [
     cerita:
       'Istana Maimun memadukan unsur Melayu, Islam, dan Eropa. Sampai hari ini istana masih dipakai keluarga Kesultanan Deli dan terbuka untuk pengunjung. Bandingkan bentuk atap, tangga depan, dan halaman di foto lama dengan yang Anda lihat sekarang.',
     petunjuk: 'Berdiri di halaman depan, agak jauh dari tangga utama, menghadap fasad istana.',
+    kondisi:
+      'Sedang direnovasi (Desember 2026): ada perancah di fasad, dan halaman depan masih berupa tanah. Terekam saat uji lapangan 21 Desember 2026.',
     koordinat: { lat: 3.5752, lng: 98.6837 },
     foto: {
       iiif: 'myuce',
@@ -122,6 +127,8 @@ export const SITUS = [
       cerita:
         'Maimun Palace blends Malay, Islamic, and European elements. To this day the palace is still used by the family of the Deli Sultanate and is open to visitors. Compare the shape of the roof, the front steps, and the grounds in the old photo with what you see now.',
       petunjuk: 'Stand in the front yard, some distance from the main steps, facing the palace front.',
+      kondisi:
+        'Under renovation (December 2026): there is scaffolding on the facade, and the front yard is still bare earth. Recorded during the field test on 21 December 2026.',
       verifikasi: ['Where exactly did the photographer stand? Are the fence and the road in front of the palace still in the same place?'],
     },
   },

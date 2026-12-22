@@ -4,10 +4,18 @@ import FotoLama from '../lib/FotoLama.jsx'
 import { buatGarisTepi } from '../lib/garisTepi.js'
 import { useBahasa } from '../lib/bahasa.jsx'
 
-// Foto "kini" untuk hero. Taruh file JPG dengan sudut yang sama di public/kini/kesawan-selatan.jpg
-// dan hero otomatis memakainya. Selama file belum ada, sisi kanan menampilkan garis tepi foto lama,
-// yaitu garis bantu yang sama dengan mode "Garis tepi" di kamera.
-const HERO = { situsId: 'kesawan-selatan', fotoKini: '/kini/kesawan-selatan.jpg' }
+// Foto "kini" untuk hero: panel KINI dari kartu uji lapangan 21 Des 2026 (plat nomor disamarkan).
+// Rasio panel sama dengan foto lama, jadi kedua sisi sejajar. Bila file tidak ada, sisi kanan
+// menampilkan garis tepi foto lama, yaitu garis bantu yang sama dengan mode "Garis tepi" di kamera.
+const HERO = { situsId: 'balai-kota-lama', fotoKini: '/kini/balai-kota-lama.jpg', tahunKini: '2026' }
+
+// Kartu buatan mahasiswa saat uji lapangan (wajah dan plat nomor sudah disamarkan).
+const HASIL_LAPANGAN = [
+  { situsId: 'balai-kota-lama', src: '/lapangan/balai-kota-lama.jpg', kelompok: 1, w: 1280, h: 530 },
+  { situsId: 'kesawan-utara', src: '/lapangan/kesawan-utara.jpg', kelompok: 1, w: 1280, h: 536 },
+  { situsId: 'masjid-raya', src: '/lapangan/masjid-raya.jpg', kelompok: 2, w: 1100, h: 964 },
+  { situsId: 'istana-maimun', src: '/lapangan/istana-maimun.jpg', kelompok: 2, w: 1280, h: 478 },
+]
 
 function geraklah() {
   return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -71,7 +79,7 @@ function HeroBanding() {
     setNilai(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)))
   }, [])
 
-  const labelKanan = kini.jenis === 'foto' ? t('hero.kini') : t('hero.kiniMenyusul')
+  const labelKanan = kini.jenis === 'foto' ? `${t('hero.kini')} · ${HERO.tahunKini}` : t('hero.kiniMenyusul')
 
   return (
     <figure className="banding">
@@ -126,6 +134,7 @@ function HeroBanding() {
       </div>
       <figcaption className="kecil">
         {t('hero.keterangan', {
+          nama: situs.nama,
           tahun: situs.tahunFoto,
           kanan: kini.jenis === 'foto' ? t('hero.kananFoto') : t('hero.kananTepi'),
         })}
@@ -202,6 +211,40 @@ export default function Beranda() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="bagian-lapangan" aria-labelledby="judul-lapangan">
+        <h2 id="judul-lapangan" className="judul-bagian">
+          {t('lapangan.judul')}
+        </h2>
+        <p>{t('lapangan.isi')}</p>
+        <ul className="galeri-lapangan">
+          {HASIL_LAPANGAN.map((k) => {
+            const s = teksSitus(cariSitus(k.situsId), bahasa)
+            return (
+              <li key={k.src}>
+                <figure>
+                  <a href={k.src} target="_blank" rel="noreferrer">
+                    <img
+                      src={k.src.replace('.jpg', '-kecil.jpg')}
+                      srcSet={`${k.src.replace('.jpg', '-kecil.jpg')} 760w, ${k.src} ${k.w}w`}
+                      sizes="(min-width: 900px) 420px, 92vw"
+                      alt={t('lapangan.alt', { nama: s.nama })}
+                      width={k.w}
+                      height={k.h}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <figcaption className="kecil">
+                    <a href={`#/situs/${s.id}`}>{s.nama}</a> · {t('lapangan.kredit', { k: k.kelompok })}
+                  </figcaption>
+                </figure>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="kecil">{t('lapangan.catatan')}</p>
       </section>
 
       <section ref={daftarRef} aria-labelledby="judul-situs">
