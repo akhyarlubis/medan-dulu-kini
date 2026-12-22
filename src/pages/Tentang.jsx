@@ -1,5 +1,14 @@
-import { SITUS, teksSitus } from '../data/situs.js'
+import { SITUS, teksSitus, cariSitus } from '../data/situs.js'
 import { useBahasa } from '../lib/bahasa.jsx'
+
+// Kontributor uji lapangan 21 Des 2026 (nama depan saja, dengan izin mereka, lisensi CC BY 4.0).
+const KONTRIBUTOR = [
+  { situs: 'balai-kota-lama', nama: 'Zaki' },
+  { situs: 'kesawan-utara', nama: 'Izzat, Fahdi' },
+  { situs: 'kesawan-selatan', nama: 'Monica, Akbar' },
+  { situs: 'istana-maimun', nama: 'Zaki, Febry' },
+  { situs: 'masjid-raya', nama: 'Febry, Bintang, Rian' },
+]
 
 export default function Tentang() {
   const { t, bahasa } = useBahasa()
@@ -29,6 +38,16 @@ export default function Tentang() {
           )
         })}
       </ul>
+      <h2>{t('tentang.uji')}</h2>
+      <p>{t('tentang.ujiIsi')}</p>
+      <ul className="kredit">
+        {KONTRIBUTOR.map((k) => (
+          <li key={k.situs}>
+            <strong>{teksSitus(cariSitus(k.situs), bahasa).nama}</strong>: {k.nama}
+          </li>
+        ))}
+      </ul>
+      <p className="kecil">{t('tentang.ujiLisensi')}</p>
       <p className="kecil">{t('tentang.kaki')}</p>
     </main>
   )

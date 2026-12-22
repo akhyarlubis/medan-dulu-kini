@@ -11,10 +11,10 @@ const HERO = { situsId: 'balai-kota-lama', fotoKini: '/kini/balai-kota-lama.jpg'
 
 // Kartu buatan mahasiswa saat uji lapangan (wajah dan plat nomor sudah disamarkan).
 const HASIL_LAPANGAN = [
-  { situsId: 'balai-kota-lama', src: '/lapangan/balai-kota-lama.jpg', kelompok: 1, w: 1280, h: 530 },
-  { situsId: 'kesawan-utara', src: '/lapangan/kesawan-utara.jpg', kelompok: 1, w: 1280, h: 536 },
-  { situsId: 'masjid-raya', src: '/lapangan/masjid-raya.jpg', kelompok: 2, w: 1100, h: 964 },
-  { situsId: 'istana-maimun', src: '/lapangan/istana-maimun.jpg', kelompok: 2, w: 1280, h: 478 },
+  { situsId: 'balai-kota-lama', src: '/lapangan/balai-kota-lama.jpg', oleh: 'Zaki', kelompok: 1, w: 1280, h: 530 },
+  { situsId: 'kesawan-utara', src: '/lapangan/kesawan-utara.jpg', oleh: 'Izzat, Fahdi', kelompok: 1, w: 1280, h: 536 },
+  { situsId: 'masjid-raya', src: '/lapangan/masjid-raya.jpg', oleh: 'Febry, Bintang, Rian', kelompok: 2, w: 1100, h: 964 },
+  { situsId: 'istana-maimun', src: '/lapangan/istana-maimun.jpg', oleh: 'Zaki, Febry', kelompok: 2, w: 1280, h: 478 },
 ]
 
 function geraklah() {
@@ -237,7 +237,7 @@ export default function Beranda() {
                     />
                   </a>
                   <figcaption className="kecil">
-                    <a href={`#/situs/${s.id}`}>{s.nama}</a> · {t('lapangan.kredit', { k: k.kelompok })}
+                    <a href={`#/situs/${s.id}`}>{s.nama}</a> · {t('lapangan.kredit', { nama: k.oleh, k: k.kelompok })}
                   </figcaption>
                 </figure>
               </li>

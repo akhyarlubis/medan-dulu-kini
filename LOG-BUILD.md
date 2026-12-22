@@ -223,6 +223,23 @@ Samaran wajah dan plat nomor di hero dan empat kartu sudah dicek sebelumnya (buk
   ui-v0.3 digabung lurus (fast-forward) ke main dan di-push, tanpa menulis ulang riwayat.
 - Bukti: ``bukti/18a`` (log deploy), ``18b``–``18d`` (screenshot).
 
+## 22 Des 2026: kredit nama mahasiswa
+
+Akhyar mengirim nama per kelompok (08.15 WIB). Izin pemakaian dan kredit nama sudah ia konfirmasi pukul 07.26 WIB.
+Yang dipakai hanya nama depan, tanpa NIM atau email.
+
+- Galeri "Hasil uji lapangan" kini menyebut pembuat tiap kartu:
+  - Balai Kota: Zaki
+  - Kesawan utara: Izzat, Fahdi
+  - Masjid Raya: Febry, Bintang, Rian
+  - Istana Maimun: Zaki, Febry
+- Paragraf pembuka galeri menyebut delapan nama. Kata "sembilan" dihapus karena daftar berisi 8 nama unik
+  (Zaki ada di dua kelompok).
+- Halaman Tentang punya bagian baru "Kontributor uji lapangan" (ID/EN), termasuk Kesawan selatan (Monica, Akbar),
+  dengan keterangan lisensi CC BY 4.0.
+- Deploy preview **pj0n2kood7** berhasil. Cek 360 px ID dan EN tanpa galat. Production menunggu persetujuan Akhyar.
+- Bukti: ``bukti/19a`` (log deploy), ``19b`` (screenshot).
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).

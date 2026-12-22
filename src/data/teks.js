@@ -22,8 +22,8 @@ export const TEKS = {
     'hero.kananFoto': 'kondisi 21 Desember 2026, dipotret mahasiswa saat uji lapangan (plat nomor disamarkan)',
     'lapangan.judul': 'Hasil uji lapangan',
     'lapangan.isi':
-      'Pada 21 Desember 2026, sembilan mahasiswa Universitas Pembangunan Panca Budi (UNPAB) mencoba app ini di lima situs. Ini sebagian kartu yang mereka buat langsung di lokasi.',
-    'lapangan.kredit': 'Kartu: mahasiswa UNPAB, Kelompok {k}',
+      'Pada 21 Desember 2026, mahasiswa Universitas Pembangunan Panca Budi (UNPAB) mencoba app ini di lima situs: Monica, Izzat, Fahdi, Akbar, Zaki, Febry, Bintang, dan Rian. Ini sebagian kartu yang mereka buat langsung di lokasi.',
+    'lapangan.kredit': 'Kartu: {nama} (mahasiswa UNPAB, Kelompok {k})',
     'lapangan.catatan': 'Wajah orang yang lewat dan plat nomor kendaraan disamarkan.',
     'lapangan.alt': 'Kartu Dulu & Kini {nama}, dibuat mahasiswa saat uji lapangan',
     'situs.kondisi': 'Kondisi terkini',
@@ -139,6 +139,10 @@ export const TEKS = {
       'Kamera dan foto Anda diproses di ponsel Anda sendiri. Versi ini tidak mengunggah foto ke server mana pun. Kartu Dulu & Kini hanya tersimpan bila Anda mengunduh atau membagikannya.',
     'tentang.kredit': 'Kredit foto lama',
     'tentang.sumber': 'sumber',
+    'tentang.uji': 'Kontributor uji lapangan',
+    'tentang.ujiIsi':
+      'App ini diuji langsung di lokasi pada 21 Desember 2026 oleh mahasiswa Universitas Pembangunan Panca Budi (UNPAB), Medan, dalam dua kelompok.',
+    'tentang.ujiLisensi': 'Kartu dan foto mereka dipakai dengan izin, berlisensi CC BY 4.0, dengan nama mereka sebagai kredit.',
     'tentang.kaki': 'Dibangun dengan AWS Amplify untuk hackathon “Amplify Your Ideas”. Kode sumber berlisensi MIT.',
 
     'galat.judul': 'Ada yang tidak beres',
@@ -167,8 +171,8 @@ export const TEKS = {
     'hero.kananFoto': '21 December 2026, taken by students during the field test (number plates blurred)',
     'lapangan.judul': 'From the field test',
     'lapangan.isi':
-      'On 21 December 2026, nine students from Universitas Pembangunan Panca Budi (UNPAB) tried the app at five sites. Here are some of the cards they made on the spot.',
-    'lapangan.kredit': 'Card: UNPAB students, Group {k}',
+      'On 21 December 2026, students from Universitas Pembangunan Panca Budi (UNPAB) tried the app at five sites: Monica, Izzat, Fahdi, Akbar, Zaki, Febry, Bintang, and Rian. Here are some of the cards they made on the spot.',
+    'lapangan.kredit': 'Card: {nama} (UNPAB students, Group {k})',
     'lapangan.catatan': 'Faces of passers-by and vehicle number plates are blurred.',
     'lapangan.alt': 'Then & Now card of {nama}, made by students during the field test',
     'situs.kondisi': 'Current condition',
@@ -284,6 +288,10 @@ export const TEKS = {
       'Your camera and photos are processed on your own phone. This version does not upload photos to any server. A Then & Now card is only saved when you download or share it.',
     'tentang.kredit': 'Old photo credits',
     'tentang.sumber': 'source',
+    'tentang.uji': 'Field test contributors',
+    'tentang.ujiIsi':
+      'The app was tested on site on 21 December 2026 by students of Universitas Pembangunan Panca Budi (UNPAB), Medan, in two groups.',
+    'tentang.ujiLisensi': 'Their cards and photos are used with permission under CC BY 4.0, credited by name.',
     'tentang.kaki': 'Built with AWS Amplify for the “Amplify Your Ideas” hackathon. Source code under the MIT license.',
 
     'galat.judul': 'Something went wrong',
