@@ -31,7 +31,10 @@ and the `aws-amplify` skill from the AWS Agent Toolkit.*
 - **Dwibahasa ID/EN**: tombol ID/EN di kepala halaman; pilihan disimpan di perangkat, kunjungan pertama
   mengikuti bahasa peramban. Cerita, petunjuk, pertanyaan, dan teks kartu ikut diterjemahkan.
 - **Kartu Dulu & Kini** (JPEG) dibuat di perangkat dari isi bingkai yang terlihat; bisa **Bagikan** (Web Share API)
-  atau **Unduh**.
+  atau **Unduh**. Tombol **Simpan foto kini saja** mengunduh foto kamera apa adanya (resolusi penuh, tanpa metadata
+  lokasi); fitur ini lahir dari uji lapangan, karena mahasiswa hanya mengunduh kartu dan kehilangan foto aslinya.
+- **Hasil uji lapangan**: beranda memuat kartu buatan mahasiswa UNPAB (21 Des 2026), dengan wajah orang yang lewat
+  dan plat nomor disamarkan; situs juga bisa membawa catatan kondisi terkini (mis. Istana Maimun sedang direnovasi).
 - **Bantu kami memastikan**: arsip tidak selalu benar. Tiap situs menampilkan pertanyaan yang belum terjawab
   (misalnya: apakah gedung "Raads-Huis" di foto 1898 sama dengan Balai Kota Lama 1908?), dengan tombol
   **Kirim info** (email terisi) dan **Salin teks**.

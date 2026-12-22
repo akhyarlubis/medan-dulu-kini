@@ -208,6 +208,20 @@ App memang hanya menyimpan kartu, dan itu baru terlihat saat dipakai orang lain 
 - Foto kini di beranda tetap memakai potongan kartu mahasiswa.
 - Bukti: ``bukti/17a``–``17c`` (screenshot), ``17d`` (log deploy).
 
+## 22 Des 2026: v0.3 naik ke production
+
+Akhyar: "ya naikkan" (08.10 WIB), jawaban atas pertanyaan apakah preview hasil uji lapangan boleh dinaikkan ke production.
+Samaran wajah dan plat nomor di hero dan empat kartu sudah dicek sebelumnya (bukti 16).
+
+- Deploy **i93akxihto** ke production dari commit 814c96f (branch ui-v0.3): berhasil, HTTP 200.
+- Cek https://medan-dulu-kini.amplify.app: bundel sama dengan build lokal (index-BXVmJN_C.js).
+  - 360 px, ID: hero "Kini · 2026", 4 kartu galeri termuat, catatan "Kondisi terkini" di Istana Maimun.
+  - Kamera (tiruan) menghasilkan kartu, dengan tombol Unduh / Simpan foto kini saja / Foto ulang.
+  - Desktop, EN: "From the field test" dan kartu tampil.
+  - Konsol tanpa galat.
+- Branch main belum digabung; menunggu izin Akhyar.
+- Bukti: ``bukti/18a`` (log deploy), ``18b``–``18d`` (screenshot).
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
