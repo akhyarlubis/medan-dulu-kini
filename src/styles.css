@@ -47,7 +47,7 @@ h3 { font-size: 1.15rem; }
 .nav { display: flex; align-items: center; gap: 12px; }
 .nav > a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; }
 .pilih-bahasa { display: inline-flex; border: 1.5px solid rgba(243, 234, 217, 0.5); border-radius: 99px; padding: 2px; }
-.pilih-bahasa button { min-width: 40px; min-height: 36px; border: 0; border-radius: 99px; background: transparent;
+.pilih-bahasa button { min-width: 44px; min-height: 44px; border: 0; border-radius: 99px; background: transparent;
   color: var(--krem); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; }
 .pilih-bahasa button.aktif { background: var(--krem); color: var(--coklat); }
 .logo-teks { white-space: nowrap; }
@@ -56,7 +56,14 @@ h3 { font-size: 1.15rem; }
   .logo { gap: 8px; }
   .logo-teks { font-size: 1rem; }
   .nav { gap: 6px; }
-  .pilih-bahasa button { min-width: 34px; }
+  .nav > a { padding: 0 2px; }
+  .pilih-bahasa { padding: 0; }
+}
+@media (max-width: 380px) {
+  .kepala { padding: 8px 10px; gap: 6px; }
+  .logo { gap: 6px; }
+  .logo-teks { font-size: 0.92rem; }
+  .tanda-logo { width: 24px; height: 24px; }
 }
 @media (max-width: 340px) { .tanda-logo { display: none; } }
 
@@ -300,3 +307,38 @@ h3 { font-size: 1.15rem; }
 
 /* Unduh foto kini mentah (temuan uji lapangan): tombol sekunder yang lebih kecil */
 .hasil .tombol-kini { min-height: 40px; padding: 6px 14px; font-size: 0.88rem; border-style: dashed; }
+
+/* ===== Demo, lightbox, keterangan hero (v0.4) ===== */
+.tombol-demo { flex-direction: column; gap: 0; line-height: 1.2; padding: 8px 22px; min-height: 54px; }
+.tombol-ket { font-size: 0.78rem; font-weight: 500; opacity: 0.85; }
+.tautan { background: none; border: 0; padding: 0 2px; min-height: 44px; font: inherit; font-weight: 600;
+  color: inherit; text-decoration: underline; cursor: pointer; }
+.banding-keterangan { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.banding-info summary { cursor: pointer; font-weight: 700; display: inline-flex; align-items: center; min-height: 32px; }
+.banding-info[open] { flex-basis: 100%; }
+.banding-info p { margin: 4px 0 0; }
+.catatan-tahun { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--emas); background: rgba(200, 162, 107, 0.12);
+  border-radius: 0 8px 8px 0; }
+.daftar-demo { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.kartu-demo { display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-besar); overflow: hidden;
+  background: #fff; box-shadow: var(--bayang); color: inherit; text-decoration: none; }
+.kartu-demo img { width: 100%; height: 180px; object-fit: cover; }
+.kartu-demo-teks { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px; flex: 1; }
+.kartu-demo-teks .tombol { margin-top: auto; align-self: flex-start; }
+.demo-pita { position: relative; z-index: 3; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 4px 12px; padding: 6px 14px; border-radius: 99px; background: rgba(200, 162, 107, 0.95);
+  color: var(--coklat); font-size: 0.85rem; font-weight: 700; width: fit-content; max-width: calc(100% - 24px); }
+.demo-pita a { color: var(--coklat); font-weight: 600; display: inline-flex; align-items: center; min-height: 32px; }
+.galeri-lapangan a { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(20, 15, 10, 0.88); display: flex;
+  align-items: center; justify-content: center; padding: 12px; }
+.lightbox-isi { width: min(1100px, 100%); max-height: 100%; overflow: auto; background: var(--coklat); color: var(--krem);
+  border-radius: var(--radius-besar); padding: 12px 14px 16px; }
+.lightbox-isi img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+.lightbox-isi .kecil { color: var(--krem-2); }
+.lightbox-atas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lightbox-judul { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.lightbox-tutup { color: var(--krem); background: rgba(255, 255, 255, 0.12); border: 0; cursor: pointer; }
+.lightbox .tombol { border-color: var(--krem); color: var(--krem); }
+.lightbox .tombol-utama { background: var(--krem); color: var(--coklat); }

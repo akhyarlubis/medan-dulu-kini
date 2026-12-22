@@ -8,10 +8,19 @@
 // koordinat   : PERKIRAAN, wajib dicek di lapangan sebelum uji relawan.
 // verifikasi  : pertanyaan yang belum terjawab, ditampilkan sebagai ajakan "Bantu kami memastikan".
 // tahunSingkat: tahun foto untuk lencana dan kartu.
+// catatanTahun: penjelasan singkat bila tahun katalog arsip berbeda dari perkiraan kami.
 // titikAman   : titik memotret yang aman hasil survei lapangan (null = belum disurvei).
 // titikDiJalan: titik asli fotografer ada di badan jalan; app menampilkan catatan keselamatan.
 // kondisi     : catatan kondisi terkini dari uji lapangan (opsional), mis. renovasi.
 // en          : terjemahan Inggris dari kolom teks (tanpa fakta tambahan).
+
+// Album Kleingrothe (RP-F-AA3189-*): katalog Rijksmuseum "in or before 1898", tetapi lembar Balai Kota
+// memuat Balai Kota Lama (1908–1909, arsitek C. Boon) dan De Javasche Bank (1909–1910, Ed. Cuypers).
+// Roots.gov.sg memberi c.1900–1915. Jadi kami menulis "awal 1900-an" (diperiksa 22 Des 2026).
+const CATATAN_KLEINGROTHE = {
+  id: 'Katalog Rijksmuseum mencatat album foto ini "in or before 1898". Namun salah satu lembarnya memuat gedung Balai Kota Lama (dibangun 1908–1909) dan De Javasche Bank (1909–1910), jadi foto-foto album ini kemungkinan dibuat sekitar 1910–1915.',
+  en: 'The Rijksmuseum catalogue dates this album "in or before 1898". But one of its pages shows the Old Town Hall (built 1908–1909) and De Javasche Bank (1909–1910), so the photos in this album were probably taken around 1910–1915.',
+}
 
 const RIJKS_LISENSI = {
   nama: 'Public Domain Mark 1.0',
@@ -25,11 +34,12 @@ export const SITUS = [
     titikAman: null, // diisi dari survei mahasiswa, mis. { keterangan: '...', en: '...', lat, lng }
     nama: 'Jalan Kesawan (arah selatan)',
     namaKini: 'Jl. Ahmad Yani, Kesawan',
-    tahunFoto: '1898 atau sebelumnya',
+    tahunFoto: 'awal 1900-an',
+    catatanTahun: CATATAN_KLEINGROTHE.id,
     ringkas:
       'Kesawan adalah jalan dagang tertua di pusat Medan. Deretan ruko dan kantor dagang di sini dulu jadi wajah kota.',
     cerita:
-      'Pada akhir abad ke-19, Kesawan ramai oleh toko, kantor dagang, kereta kuda, dan pejalan kaki. Sebagian ruko lama masih berdiri hari ini, berdampingan dengan bangunan baru. Coba berdiri di tengah trotoar dan arahkan kamera ke selatan, lalu cari garis atap yang sama.',
+      'Pada awal abad ke-20, Kesawan ramai oleh toko, kantor dagang, kereta kuda, dan pejalan kaki. Sebagian ruko lama masih berdiri hari ini, berdampingan dengan bangunan baru. Coba berdiri di tengah trotoar dan arahkan kamera ke selatan, lalu cari garis atap yang sama.',
     petunjuk:
       'Foto ini diambil di jalan utama yang lebar (Jl. Ahmad Yani), dari dekat sebuah persimpangan, menghadap ke selatan. Jangan memotret dari jalan samping yang sempit. Patokan: gedung dua lantai berserambi tiang besar di kiri, dan gedung sudut di kanan. Berdiri di trotoar sudut persimpangan, lalu cocokkan garis atap di kedua sisi.',
     koordinat: { lat: 3.5868, lng: 98.6796 },
@@ -45,14 +55,16 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Ruko mana saja di foto yang masih berdiri?'],
-    tahunSingkat: '1898',
+    tahunSingkat: 'awal 1900-an',
     en: {
       nama: 'Jalan Kesawan (looking south)',
-      tahunFoto: '1898 or earlier',
+      tahunFoto: 'early 1900s',
+      tahunSingkat: 'early 1900s',
+      catatanTahun: CATATAN_KLEINGROTHE.en,
       ringkas:
         'Kesawan is the oldest trading street in central Medan. Its rows of shophouses and trading offices were once the face of the city.',
       cerita:
-        'In the late 19th century, Kesawan was busy with shops, trading offices, horse carriages, and people on foot. Some of the old shophouses still stand today, next to newer buildings. Try standing in the middle of the pavement, point your camera south, and look for the same rooflines.',
+        'In the early 20th century, Kesawan was busy with shops, trading offices, horse carriages, and people on foot. Some of the old shophouses still stand today, next to newer buildings. Try standing in the middle of the pavement, point your camera south, and look for the same rooflines.',
       petunjuk:
         'This photo was taken on the wide main street (Jl. Ahmad Yani), near a crossroads, facing south. Do not shoot from a narrow side street. Landmarks: a two-storey building with a large columned porch on the left, and a corner building on the right. Stand on the pavement at the corner of the crossroads, then match the rooflines on both sides.',
       verifikasi: ['Where exactly did the photographer stand? Which shophouses in the photo are still standing?'],
@@ -64,7 +76,8 @@ export const SITUS = [
     titikAman: null, // diisi dari survei mahasiswa, mis. { keterangan: '...', en: '...', lat, lng }
     nama: 'Jalan Kesawan (arah utara)',
     namaKini: 'Jl. Ahmad Yani, Kesawan',
-    tahunFoto: '1898 atau sebelumnya',
+    tahunFoto: 'awal 1900-an',
+    catatanTahun: CATATAN_KLEINGROTHE.id,
     ringkas: 'Sudut lain dari jalan yang sama, kali ini menghadap ke utara.',
     cerita:
       'Foto ini diambil oleh fotografer yang sama dengan sudut sebaliknya. Dua foto dari satu jalan memberi kesempatan membandingkan apa yang bertahan dan apa yang hilang di kedua arah.',
@@ -82,10 +95,12 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Ruko mana saja di foto yang masih berdiri?'],
-    tahunSingkat: '1898',
+    tahunSingkat: 'awal 1900-an',
     en: {
       nama: 'Jalan Kesawan (looking north)',
-      tahunFoto: '1898 or earlier',
+      tahunFoto: 'early 1900s',
+      tahunSingkat: 'early 1900s',
+      catatanTahun: CATATAN_KLEINGROTHE.en,
       ringkas: 'Another view of the same street, this time facing north.',
       cerita:
         'This photo was taken by the same photographer from the opposite direction. Two photos of one street are a chance to compare what has survived and what has disappeared in both directions.',
@@ -97,7 +112,8 @@ export const SITUS = [
     id: 'istana-maimun',
     nama: 'Istana Maimun',
     namaKini: 'Istana Maimun, Jl. Brigjen Katamso',
-    tahunFoto: '1898 atau sebelumnya',
+    tahunFoto: 'awal 1900-an',
+    catatanTahun: CATATAN_KLEINGROTHE.id,
     ringkas: 'Istana Kesultanan Deli, mulai dibangun 1888 pada masa Sultan Ma’mun Al Rasyid Perkasa Alamsyah.',
     cerita:
       'Istana Maimun memadukan unsur Melayu, Islam, dan Eropa. Sampai hari ini istana masih dipakai keluarga Kesultanan Deli dan terbuka untuk pengunjung. Bandingkan bentuk atap, tangga depan, dan halaman di foto lama dengan yang Anda lihat sekarang.',
@@ -118,11 +134,13 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: ['Di titik mana fotografer berdiri? Apakah pagar dan jalan di depan istana masih di tempat yang sama?'],
-    tahunSingkat: '1898',
+    tahunSingkat: 'awal 1900-an',
     en: {
       nama: 'Maimun Palace',
       namaKini: 'Maimun Palace, Jl. Brigjen Katamso',
-      tahunFoto: '1898 or earlier',
+      tahunFoto: 'early 1900s',
+      tahunSingkat: 'early 1900s',
+      catatanTahun: CATATAN_KLEINGROTHE.en,
       ringkas: 'The palace of the Deli Sultanate, begun in 1888 under Sultan Ma’mun Al Rasyid Perkasa Alamsyah.',
       cerita:
         'Maimun Palace blends Malay, Islamic, and European elements. To this day the palace is still used by the family of the Deli Sultanate and is open to visitors. Compare the shape of the roof, the front steps, and the grounds in the old photo with what you see now.',
@@ -136,10 +154,11 @@ export const SITUS = [
     id: 'balai-kota-lama',
     nama: 'Balai Kota & Javasche Bank',
     namaKini: 'Kawasan Lapangan Merdeka',
-    tahunFoto: '1898 atau sebelumnya (menurut arsip)',
+    tahunFoto: 'awal 1900-an',
+    catatanTahun: CATATAN_KLEINGROTHE.id,
     ringkas: 'Gedung pemerintahan kota dan bank di sekitar Esplanade, kini Lapangan Merdeka.',
     cerita:
-      'Kawasan Lapangan Merdeka dikelilingi gedung kolonial penting: balai kota, bank, kantor pos, dan hotel. Arsip mencatat foto ini dibuat paling lambat 1898, sedangkan gedung Balai Kota Lama yang dikenal sekarang umumnya disebut berasal dari 1908. Bisa jadi foto ini menunjukkan gedung yang lebih tua. Ini salah satu hal yang ingin kami cek bersama pengguna.',
+      'Kawasan Lapangan Merdeka dikelilingi gedung kolonial penting: balai kota, bank, kantor pos, dan hotel. Di foto ini tampak Balai Kota Lama (dibangun 1908–1909, rancangan C. Boon) dan De Javasche Bank (1909–1910, rancangan Ed. Cuypers). Keduanya masih berdiri hari ini.',
     petunjuk: 'Mulai dari sisi Lapangan Merdeka. Cari sudut di mana dua gedung terlihat bersebelahan.',
     koordinat: { lat: 3.5893, lng: 98.6779 },
     foto: {
@@ -155,22 +174,22 @@ export const SITUS = [
       lisensi: RIJKS_LISENSI,
     },
     verifikasi: [
-      'Gedung di kiri foto disebut "Raads-Huis". Apakah ini gedung yang sama dengan Balai Kota Lama (dibangun 1908–1909), atau gedung lebih tua yang sudah tidak ada?',
-      'Gedung berkubah di kanan disebut Javasche Bank. Apakah gedungnya masih berdiri?',
+      'Kapan tepatnya foto ini dibuat? Apakah ada foto atau catatan lain yang membantu memastikan tahunnya?',
       'Di titik mana fotografer berdiri?',
     ],
-    tahunSingkat: '1898',
+    tahunSingkat: 'awal 1900-an',
     en: {
       nama: 'Town Hall & Javasche Bank',
       namaKini: 'Lapangan Merdeka area',
-      tahunFoto: '1898 or earlier (according to the archive)',
+      tahunFoto: 'early 1900s',
+      tahunSingkat: 'early 1900s',
+      catatanTahun: CATATAN_KLEINGROTHE.en,
       ringkas: 'The town government building and a bank around the Esplanade, now Lapangan Merdeka.',
       cerita:
-        'The Lapangan Merdeka area is surrounded by important colonial buildings: the town hall, a bank, the post office, and a hotel. The archive records this photo as made no later than 1898, while the Old Town Hall building known today is usually said to date from 1908. The photo may show an older building. This is one of the things we want to check together with our users.',
+        'The Lapangan Merdeka area is surrounded by important colonial buildings: the town hall, a bank, the post office, and a hotel. This photo shows the Old Town Hall (built 1908–1909, designed by C. Boon) and De Javasche Bank (1909–1910, designed by Ed. Cuypers). Both still stand today.',
       petunjuk: 'Start from the side of Lapangan Merdeka. Look for an angle where the two buildings appear side by side.',
       verifikasi: [
-        'The building on the left of the photo is labelled "Raads-Huis". Is it the same building as the Old Town Hall (built 1908–1909), or an older building that no longer exists?',
-        'The domed building on the right is labelled Javasche Bank. Is the building still standing?',
+        'When exactly was this photo taken? Do you know other photos or records that help pin down the year?',
         'Where exactly did the photographer stand?',
       ],
     },

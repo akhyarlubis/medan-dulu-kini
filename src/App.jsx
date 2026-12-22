@@ -5,6 +5,7 @@ import Beranda from './pages/Beranda.jsx'
 import Situs from './pages/Situs.jsx'
 import Kamera from './pages/Kamera.jsx'
 import Tentang from './pages/Tentang.jsx'
+import Demo from './pages/Demo.jsx'
 
 function LayarGalat({ onKembali }) {
   const { t } = useBahasa()
@@ -75,7 +76,8 @@ function Isi() {
   let isi
   if (rute.halaman === 'beranda') isi = <Beranda />
   else if (rute.halaman === 'situs') isi = <Situs id={rute.id} />
-  else if (rute.halaman === 'kamera') isi = <Kamera id={rute.id} />
+  else if (rute.halaman === 'kamera') isi = <Kamera id={rute.id} demo={!!rute.demo} />
+  else if (rute.halaman === 'demo') isi = <Demo />
   else if (rute.halaman === 'tentang') isi = <Tentang />
   else
     isi = (
@@ -90,7 +92,7 @@ function Isi() {
     )
 
   return (
-    <PenangkapGalat key={rute.halaman + (rute.id || '')}>
+    <PenangkapGalat key={rute.halaman + (rute.id || '') + (rute.demo ? '-demo' : '')}>
       {rute.halaman !== 'kamera' && <Kepala />}
       {isi}
     </PenangkapGalat>

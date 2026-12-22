@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { cariSitus, teksSitus, urlPeta } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
 import { useBahasa } from '../lib/bahasa.jsx'
+import { adaDemo } from '../data/demo.js'
 
 export default function Situs({ id }) {
   const { t, bahasa } = useBahasa()
@@ -39,6 +40,7 @@ export default function Situs({ id }) {
 
       <figure className="foto-besar">
         <FotoLama situs={situs} />
+        {situs.catatanTahun && <figcaption className="kecil catatan-tahun">{situs.catatanTahun}</figcaption>}
       </figure>
 
       <div className="aksi aksi-lekat">
@@ -48,6 +50,11 @@ export default function Situs({ id }) {
         <a className="tombol" href={urlPeta(situs)} target="_blank" rel="noreferrer">
           {t('situs.petunjukArah')}
         </a>
+        {adaDemo(situs.id) && (
+          <a className="tombol" href={`#/demo/${situs.id}`}>
+            {t('demo.tombol')}
+          </a>
+        )}
       </div>
 
       {situs.titikDiJalan && (

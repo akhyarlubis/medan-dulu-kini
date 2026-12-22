@@ -16,6 +16,10 @@ Simpan semua screenshot di folder ini dengan nama di bawah. Centang bila sudah.
 | 09 | `09-kartu-pertama.jpg` | Kartu Dulu & Kini pertama | ☐ |
 | 10 | `10-production-live.png` | Deploy production + URL publik | ☐ |
 | 11 | `11-paket-basic.png` | Konsol Amplify: paket Basic ($0) | ☐ |
+| 20a | `20a-deploy-preview-demo-tahun.txt` | Deploy preview demo + tahun foto | ☑ |
+| 20b | `20b-preview-demo-360.jpg` | Preview 360 px: beranda, demo, garis tepi, kartu, lightbox | ☑ |
+| 20c | `20c-preview-demo-desktop-en.jpg` | Preview desktop EN: mode demo | ☑ |
+| 20d | `20d-kartu-demo.jpg` | Kartu dari mode demo | ☑ |
 
 Tips: jam/tanggal Windows sebaiknya terlihat. Tutup nomor akun AWS dan email bila screenshot akan dipublikasikan.
 Catatan teks pendamping ada di `../LOG-BUILD.md`.

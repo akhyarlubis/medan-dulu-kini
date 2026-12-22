@@ -4,6 +4,7 @@ import FotoLama from '../lib/FotoLama.jsx'
 import { ATUR_AWAL, buatKartu, geometriTerlihat, sudahDiatur, fotoKiniSaja } from '../lib/kartu.js'
 import { buatGarisTepi } from '../lib/garisTepi.js'
 import { useBahasa } from '../lib/bahasa.jsx'
+import { DEMO } from '../data/demo.js'
 
 const KUNCI_TIPS = 'mdk-tips-kamera-v1'
 const MODE = ['tumpuk', 'geser', 'tepi']
@@ -116,9 +117,11 @@ function Tips({ onTutup }) {
   )
 }
 
-export default function Kamera({ id }) {
+export default function Kamera({ id, demo: mintaDemo = false }) {
   const { t, bahasa } = useBahasa()
   const asli = cariSitus(id)
+  // Mode demo: foto uji lapangan menggantikan kamera, untuk mencoba tanpa berada di lokasi.
+  const demo = mintaDemo && DEMO[id] ? DEMO[id] : null
   const situs = teksSitus(asli, bahasa)
 
   const videoRef = useRef(null)
@@ -182,9 +185,14 @@ export default function Kamera({ id }) {
 
   useEffect(() => {
     if (!asli) return
+    if (demo) {
+      setFotoGaleri(demo.src)
+      setStatus('galeri')
+      return
+    }
     mulaiKamera()
     return hentikanKamera
-  }, [asli, mulaiKamera, hentikanKamera])
+  }, [asli, demo, mulaiKamera, hentikanKamera])
 
   // Pasang lagi stream ke elemen video bila elemennya dibuat ulang.
   useEffect(() => {
@@ -195,7 +203,7 @@ export default function Kamera({ id }) {
     }
   }, [hasil, status])
 
-  useEffect(() => () => fotoGaleri && URL.revokeObjectURL(fotoGaleri), [fotoGaleri])
+  useEffect(() => () => fotoGaleri?.startsWith('blob:') && URL.revokeObjectURL(fotoGaleri), [fotoGaleri])
   useEffect(
     () => () => {
       if (!hasil) return
@@ -283,6 +291,8 @@ export default function Kamera({ id }) {
         rasio,
         geometriKini,
         atur,
+        tanggalKini: demo ? new Date(`${demo.tanggal}T12:00:00`) : undefined,
+        catatanKini: demo ? t('demo.kartu') : undefined,
       })
       setHasil({ blob, url: URL.createObjectURL(blob), kini: kiniBlob && { blob: kiniBlob, url: URL.createObjectURL(kiniBlob) } })
     } catch (err) {
@@ -399,7 +409,7 @@ export default function Kamera({ id }) {
       )}
 
       <div className="kamera-atas">
-        <a className="ikon-tombol" href={`#/situs/${situs.id}`} aria-label={t('kamera.kembali')}>
+        <a className="ikon-tombol" href={demo ? '#/demo' : `#/situs/${situs.id}`} aria-label={t('kamera.kembali')}>
           {Ikon.kembali}
         </a>
         <span className="kamera-judul">{situs.nama}</span>
@@ -418,6 +428,13 @@ export default function Kamera({ id }) {
           {Ikon.tanya}
         </button>
       </div>
+
+      {demo && (
+        <p className="demo-pita" role="status">
+          <span>{t('demo.label')}</span>
+          <a href={`#/kamera/${situs.id}`}>{t('demo.lokasi')}</a>
+        </p>
+      )}
 
       {hasil ? (
         <section className="hasil">

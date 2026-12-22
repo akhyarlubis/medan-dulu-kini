@@ -104,8 +104,10 @@ function tulis(ctx, teks, x, y, { ukuran = 28, tebal = false, warna = '#f3ead9',
  * @param {number} p.rasio       rasio lebar/tinggi foto lama
  * @param {object} [p.geometriKini] letak kamera terhadap bingkai (lihat geometriTerlihat)
  * @param {{x,y,s,r}} [p.atur] posisi foto lama dari "Atur foto lama"
+ * @param {Date} [p.tanggalKini] tanggal foto kini (mode demo: tanggal uji lapangan); bawaan hari ini
+ * @param {string} [p.catatanKini] catatan kecil di kanan bawah (mis. mode demo)
  */
-export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, geometriKini, atur }) {
+export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, geometriKini, atur, tanggalKini, catatanKini }) {
   // Pastikan huruf judul sudah dimuat sebelum digambar di kanvas.
   try {
     await document.fonts?.load(`700 40px ${HURUF_JUDUL}`)
@@ -150,7 +152,7 @@ export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, g
     tulis(ctx, teks, x + 32, atas + 52, { ukuran: 26, tebal: true })
   }
   label(`${t('kartu.dulu')}${situs.tahunSingkat ? ' · ' + situs.tahunSingkat : ''}`, xKiri)
-  const hariIni = new Date().toLocaleDateString(bahasa === 'en' ? 'en-GB' : 'id-ID', {
+  const hariIni = (tanggalKini || new Date()).toLocaleDateString(bahasa === 'en' ? 'en-GB' : 'id-ID', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -164,6 +166,9 @@ export async function buatKartu({ situs, t, bahasa, fotoLamaEl, kiniEl, rasio, g
   // Label jujur: foto lama digeser/diperbesar karena titik asli tidak bisa (atau tidak aman) didatangi.
   if (atur && sudahDiatur(atur)) {
     tulis(ctx, t('kartu.diatur'), W - pad, atas + panelH + 50, { ukuran: 22, warna: '#c8a26b', rata: 'right' })
+  }
+  if (catatanKini) {
+    tulis(ctx, catatanKini, W - pad, atas + panelH + 86, { ukuran: 22, warna: '#c8a26b', rata: 'right' })
   }
   tulis(ctx, `${situs.namaKini} · #MedanDuluKini`, pad, atas + panelH + 86, { ukuran: 24, warna: '#d9ccb4' })
 

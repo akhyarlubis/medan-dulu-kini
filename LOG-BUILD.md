@@ -248,3 +248,29 @@ Yang dipakai hanya nama depan, tanpa NIM atau email.
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
 - [ ] Deploy production, catat URL publik di sini.
 - [ ] Hubungkan repo GitHub (`aws amplifygen3 app edit --git . --git-branch main`) setelah repo dibuat.
+
+## 22 Des 2026: tahun foto "awal 1900-an", demo interaktif, perbaikan kecil (preview)
+
+Akhyar setuju (13.54 WIB) tiga perbaikan berikut dikerjakan di preview; production menunggu "ya" berikutnya.
+Branch `demo-tahun-v0.4` (dari `ui-v0.3`).
+
+- **Tahun foto.** Katalog Rijksmuseum menulis "in or before 1898" untuk album Kleingrothe (RP-F-AA3189-*), tetapi
+  lembar Balai Kota memuat Balai Kota Lama (1908–1909, C. Boon) dan De Javasche Bank (1909–1910, Ed. Cuypers);
+  Roots.gov.sg memberi c.1900–1915. Empat situs album itu kini "awal 1900-an" / "early 1900s", dengan catatan singkat
+  di halaman situs (`catatanTahun`). Cerita Balai Kota dan pertanyaan "Bantu kami memastikan" diperbarui. Masjid Raya
+  tetap memakai tanggal katalognya sendiri (1900–1920). Kartu uji lapangan tetap apa adanya (label "1898" bawaan app
+  saat itu), dengan catatan di lightbox.
+- **Keterangan hero** diringkas: "Balai Kota & Javasche Bank · foto arsip & Desember 2026 · Foto kini: mahasiswa UNPAB";
+  sumber, lisensi, plat disamarkan, dan catatan tahun pindah ke "Info". Foto kini di slider punya alt text.
+- **Demo interaktif** (`#/demo`, `#/demo/<id>`): tombol beranda "Coba demo · Tanpa kamera, tak perlu di Medan".
+  Foto kini dari kartu uji lapangan (label dipotong, wajah dan plat sudah disamarkan; `public/kini/demo/`) menggantikan
+  kamera di komponen kamera yang sama (Tumpuk/Geser/Garis tepi, Atur foto lama, jepret, kartu). Pita "Mode demo:
+  memakai foto uji lapangan"; kartu demo bertanggal 21 Des 2026 dan bercatatan "Mode demo".
+- **Perbaikan kecil:** tombol bahasa 44×44 px (header 360 px tetap muat); galeri "Hasil uji lapangan" dibuka di
+  lightbox dalam app (nama situs, kontributor, sebelum/berikut, Esc/panah, "Coba di lokasi ini", "Coba demo situs ini");
+  judul "Jelajahi 5 sudut bersejarah" / "Explore 5 historic views".
+- **Video:** naskah baris 01 jadi "…over a century ago"; video panduan narator v2 dan `narasi-EN-v2.txt` di Drive
+  pribadi Akhyar.
+- **Uji:** 360 px dan 1280 px, ID dan EN, lokal dan URL preview: tanpa galat/peringatan konsol, tanpa gulir samping,
+  lightbox buka/pindah/tutup, demo sampai kartu jadi. Deploy preview **zfox7lnoyd** berhasil (5,5 dtk, HTTP 200).
+  Bukti 20a–20d.

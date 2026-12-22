@@ -3,6 +3,7 @@ import { SITUS, cariSitus, teksSitus, urlFotoLokal } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
 import { buatGarisTepi } from '../lib/garisTepi.js'
 import { useBahasa } from '../lib/bahasa.jsx'
+import { adaDemo } from '../data/demo.js'
 
 // Foto "kini" untuk hero: panel KINI dari kartu uji lapangan 21 Des 2026 (plat nomor disamarkan).
 // Rasio panel sama dengan foto lama, jadi kedua sisi sejajar. Bila file tidak ada, sisi kanan
@@ -95,7 +96,9 @@ function HeroBanding() {
       >
         {/* Kanan: kini (foto baru atau garis tepi) */}
         <div className={`banding-kini banding-${kini.jenis}`}>
-          {kini.src && <img src={kini.src} alt="" draggable={false} />}
+          {kini.src && (
+            <img src={kini.src} alt={kini.jenis === 'foto' ? t('hero.altKini', { nama: situs.nama }) : ''} draggable={false} />
+          )}
         </div>
         {/* Kiri: dulu, dipotong sampai garis */}
         <div className="banding-dulu" style={{ clipPath: `inset(0 ${100 - nilai}% 0 0)` }}>
@@ -132,12 +135,22 @@ function HeroBanding() {
           }}
         />
       </div>
-      <figcaption className="kecil">
-        {t('hero.keterangan', {
-          nama: situs.nama,
-          tahun: situs.tahunFoto,
-          kanan: kini.jenis === 'foto' ? t('hero.kananFoto') : t('hero.kananTepi'),
-        })}
+      <figcaption className="kecil banding-keterangan">
+        <span>{t(kini.jenis === 'foto' ? 'hero.keterangan' : 'hero.keteranganTepi', { nama: situs.nama })}</span>
+        <details className="banding-info">
+          <summary>{t('hero.info')}</summary>
+          <p>
+            {t('hero.infoIsi', {
+              pembuat: situs.foto.pembuat,
+              tahun: situs.tahunFoto,
+              koleksi: situs.foto.koleksi,
+              lisensi: situs.foto.lisensi.nama,
+              kanan: kini.jenis === 'foto' ? t('hero.kananFoto') : t('hero.kananTepi'),
+            })}{' '}
+            {situs.catatanTahun}{' '}
+            <a href={`#/situs/${situs.id}`}>{situs.nama} →</a>
+          </p>
+        </details>
       </figcaption>
     </figure>
   )
@@ -168,10 +181,83 @@ function IkonLangkah({ nomor }) {
   )
 }
 
+// Kartu uji lapangan diperbesar di dalam app (bukan tab baru), dengan navigasi dan ajakan mencoba.
+function Lightbox({ indeks, setIndeks }) {
+  const { t, bahasa } = useBahasa()
+  const k = HASIL_LAPANGAN[indeks]
+  const s = teksSitus(cariSitus(k.situsId), bahasa)
+  const n = HASIL_LAPANGAN.length
+  const tutupRef = useRef(null)
+  const asalRef = useRef(null)
+  const tutup = useCallback(() => setIndeks(null), [setIndeks])
+  const pindah = useCallback((d) => setIndeks((i) => (i + d + n) % n), [setIndeks, n])
+
+  useEffect(() => {
+    asalRef.current = document.activeElement
+    tutupRef.current?.focus()
+    const kunci = (e) => {
+      if (e.key === 'Escape') tutup()
+      else if (e.key === 'ArrowRight') pindah(1)
+      else if (e.key === 'ArrowLeft') pindah(-1)
+    }
+    window.addEventListener('keydown', kunci)
+    const gulirAsal = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', kunci)
+      document.body.style.overflow = gulirAsal
+      asalRef.current?.focus?.()
+    }
+  }, [tutup, pindah])
+
+  return (
+    <div className="lightbox" onClick={tutup}>
+      <div
+        className="lightbox-isi"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-judul"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="lightbox-atas">
+          <p id="lightbox-judul" className="lightbox-judul">
+            {s.nama} <span className="kecil">({indeks + 1}/{n})</span>
+          </p>
+          <button ref={tutupRef} type="button" className="ikon-tombol lightbox-tutup" onClick={tutup} aria-label={t('galeri.tutup')}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <img src={k.src} alt={t('lapangan.alt', { nama: s.nama })} width={k.w} height={k.h} />
+        <p className="kecil">{t('lapangan.kredit', { nama: k.oleh, k: k.kelompok })}</p>
+        {s.catatanTahun && <p className="kecil">{t('galeri.catatanTahun')}</p>}
+        <div className="aksi">
+          <button type="button" className="tombol" onClick={() => pindah(-1)}>
+            ← {t('galeri.sebelum')}
+          </button>
+          <button type="button" className="tombol" onClick={() => pindah(1)}>
+            {t('galeri.berikut')} →
+          </button>
+          <a className="tombol tombol-utama" href={`#/situs/${s.id}`}>
+            {t('galeri.cobaLokasi')}
+          </a>
+          {adaDemo(s.id) && (
+            <a className="tombol" href={`#/demo/${s.id}`}>
+              {t('galeri.cobaDemo')}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Beranda() {
   const { t, bahasa } = useBahasa()
   const daftarRef = useRef(null)
   const langkahRef = useRef(null)
+  const [lightbox, setLightbox] = useState(null)
   const gulir = (ref) => ref.current?.scrollIntoView({ behavior: geraklah() ? 'smooth' : 'auto', block: 'start' })
 
   return (
@@ -186,10 +272,16 @@ export default function Beranda() {
             {t('hero.mulai')}
             <span aria-hidden="true">↓</span>
           </button>
-          <button type="button" className="tombol" onClick={() => gulir(langkahRef)}>
-            {t('hero.caraKerja')}
-          </button>
+          <a className="tombol tombol-demo" href="#/demo">
+            <span>{t('demo.tombol')}</span>
+            <span className="tombol-ket">{t('demo.ket')}</span>
+          </a>
         </div>
+        <p className="kecil">
+          <button type="button" className="tautan" onClick={() => gulir(langkahRef)}>
+            {t('hero.caraKerja')} ↓
+          </button>
+        </p>
       </section>
 
       <section ref={langkahRef} className="bagian-langkah" aria-labelledby="judul-langkah">
@@ -219,12 +311,20 @@ export default function Beranda() {
         </h2>
         <p>{t('lapangan.isi')}</p>
         <ul className="galeri-lapangan">
-          {HASIL_LAPANGAN.map((k) => {
+          {HASIL_LAPANGAN.map((k, i) => {
             const s = teksSitus(cariSitus(k.situsId), bahasa)
             return (
               <li key={k.src}>
                 <figure>
-                  <a href={k.src} target="_blank" rel="noreferrer">
+                  <a
+                    href={k.src}
+                    aria-label={t('galeri.buka', { nama: s.nama })}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                      e.preventDefault()
+                      setLightbox(i)
+                    }}
+                  >
                     <img
                       src={k.src.replace('.jpg', '-kecil.jpg')}
                       srcSet={`${k.src.replace('.jpg', '-kecil.jpg')} 760w, ${k.src} ${k.w}w`}
@@ -245,6 +345,7 @@ export default function Beranda() {
           })}
         </ul>
         <p className="kecil">{t('lapangan.catatan')}</p>
+        {lightbox !== null && <Lightbox indeks={lightbox} setIndeks={setLightbox} />}
       </section>
 
       <section ref={daftarRef} aria-labelledby="judul-situs">
