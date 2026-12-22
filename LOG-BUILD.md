@@ -237,8 +237,11 @@ Yang dipakai hanya nama depan, tanpa NIM atau email.
   (Zaki ada di dua kelompok).
 - Halaman Tentang punya bagian baru "Kontributor uji lapangan" (ID/EN), termasuk Kesawan selatan (Monica, Akbar),
   dengan keterangan lisensi CC BY 4.0.
-- Deploy preview **pj0n2kood7** berhasil. Cek 360 px ID dan EN tanpa galat. Production menunggu persetujuan Akhyar.
-- Bukti: ``bukti/19a`` (log deploy), ``19b`` (screenshot).
+- Deploy preview **pj0n2kood7** berhasil. Cek 360 px ID dan EN tanpa galat.
+- Akhyar: "ya naikkan kredit ke production" (08.18 WIB). Deploy production **dis69oxnwk** berhasil (HTTP 200).
+  Halaman Tentang di production menampilkan "Field test contributors" dengan kelima situs.
+- Branch main disamakan lagi (fast-forward).
+- Bukti: ``bukti/19a`` (log deploy preview), ``19b`` (screenshot), ``19c`` (log deploy production).
 
 ## Berikutnya
 
