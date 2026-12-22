@@ -1,0 +1,19 @@
+Bukti 21a - deploy production: demo interaktif + tahun foto awal 1900-an (branch demo-tahun-v0.4, commit d48c826)
+Persetujuan: Akhyar, 22 Des 2026 14.48 WIB: "ya production, ya push"
+Waktu mulai: 2026-12-22 14.49.09 +0700
+Perintah: aws amplifygen3 deploy --env production --region us-east-1
+
+Deploying to App "medan-dulu-kini"
+-> Uploading files
+OK Files uploaded in 8.0s
+
+DeploymentID m8ytdiamwf created in Environment production!
+  Visit:    https://medan-dulu-kini.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/medan-dulu-kini/deployments/production/m8ytdiamwf
+  -> In progress...
+  OK Built in 3.0s
+  OK Deployed in 1.2s
+  OK Deployment succeeded! (6.5s)
+OK https://medan-dulu-kini.amplify.app answers 200 after 1s
+The change reaches all visitors in about 5 to 10 seconds.
+exit=0

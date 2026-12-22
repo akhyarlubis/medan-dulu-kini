@@ -274,3 +274,12 @@ Branch `demo-tahun-v0.4` (dari `ui-v0.3`).
 - **Uji:** 360 px dan 1280 px, ID dan EN, lokal dan URL preview: tanpa galat/peringatan konsol, tanpa gulir samping,
   lightbox buka/pindah/tutup, demo sampai kartu jadi. Deploy preview **zfox7lnoyd** berhasil (5,5 dtk, HTTP 200).
   Bukti 20a–20d.
+
+## 22 Des 2026: demo + tahun foto naik ke production
+
+Akhyar: "ya production, ya push" (14.48 WIB), atas laporan preview demo-tahun-v0.4.
+- Deploy production **m8ytdiamwf** berhasil (6,5 dtk, HTTP 200), commit d48c826. Bukti 21a.
+- Cek di https://medan-dulu-kini.amplify.app: 360 px dan 1280 px, ID dan EN, tanpa galat konsol, tanpa gulir samping,
+  lightbox, demo sampai kartu jadi, halaman situs dengan catatan tahun. Satu percobaan pertama desktop ID sempat
+  time-out saat memuat (jaringan); diulang dan lolos semua. Bukti 21b.
+- Branch `demo-tahun-v0.4` di-push ke GitHub (tidak digabung ke main).

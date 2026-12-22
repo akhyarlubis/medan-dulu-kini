@@ -20,6 +20,8 @@ Simpan semua screenshot di folder ini dengan nama di bawah. Centang bila sudah.
 | 20b | `20b-preview-demo-360.jpg` | Preview 360 px: beranda, demo, garis tepi, kartu, lightbox | ☑ |
 | 20c | `20c-preview-demo-desktop-en.jpg` | Preview desktop EN: mode demo | ☑ |
 | 20d | `20d-kartu-demo.jpg` | Kartu dari mode demo | ☑ |
+| 21a | `21a-deploy-production-demo-tahun.txt` | Deploy production demo + tahun foto | ☑ |
+| 21b | `21b-production-demo-360.jpg` | Production 360 px: beranda, demo, garis tepi, kartu, situs | ☑ |
 
 Tips: jam/tanggal Windows sebaiknya terlihat. Tutup nomor akun AWS dan email bila screenshot akan dipublikasikan.
 Catatan teks pendamping ada di `../LOG-BUILD.md`.
