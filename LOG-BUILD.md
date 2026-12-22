@@ -219,7 +219,8 @@ Samaran wajah dan plat nomor di hero dan empat kartu sudah dicek sebelumnya (buk
   - Kamera (tiruan) menghasilkan kartu, dengan tombol Unduh / Simpan foto kini saja / Foto ulang.
   - Desktop, EN: "From the field test" dan kartu tampil.
   - Konsol tanpa galat.
-- Branch main belum digabung; menunggu izin Akhyar.
+- Branch main disamakan dengan versi live: Akhyar memilih "Ya, gabung ke main" (kartu keputusan, 08.14 WIB).
+  ui-v0.3 digabung lurus (fast-forward) ke main dan di-push, tanpa menulis ulang riwayat.
 - Bukti: ``bukti/18a`` (log deploy), ``18b``–``18d`` (screenshot).
 
 ## Berikutnya
