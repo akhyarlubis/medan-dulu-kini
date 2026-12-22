@@ -160,6 +160,15 @@ Akhyar bertanya apakah app sudah bisa diuji 7 mahasiswa (18.49 WIB). Pemeriksaan
 - Tidak ada deploy preview 08.00–12.30 WIB pada hari uji.
 - Setelah data masuk: foto hero Kesawan, isi ``titikAman``, perbaikan bug, lalu usulan bagian "Hasil dari lapangan".
 
+## 22 Des 2026: rencana submit disetujui
+
+- Akhyar menyetujui rencana kerja (07.25 WIB): target **submit Jumat 8 Jan 2027**; batas resmi 16 Jan 2027 14.59 WIB.
+- Mahasiswa sudah kembali dari lapangan; tidak ada kunjungan ulang (biaya). Gunakan data yang ada.
+- Folder Drive pengumpulan: akses link kini Editor, tetapi subfolder ``1_Kesawan_BalaiKota`` dan ``2_Masjid_Istana``
+  masih kosong saat dicek (07.30 WIB).
+- Cadangan foto "kini" bila foto mahasiswa tidak tersedia: Wikimedia Commons ``File:Kesawan_street.jpg``
+  (Ben Bland, 2013, CC BY 2.0), menunggu persetujuan Akhyar.
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).
