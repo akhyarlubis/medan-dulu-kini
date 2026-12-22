@@ -1,0 +1,18 @@
+Bukti 16e - deploy preview: hasil uji lapangan (branch ui-v0.3, commit b154721)
+Waktu mulai: 2026-12-22 07.38.55 +07:00
+Perintah: aws amplifygen3 deploy --env preview --region us-east-1
+
+Deploying to App "medan-dulu-kini"
+-> Uploading files
+OK Files uploaded in 8.1s
+
+DeploymentID qtrnitxcjc created in Environment preview!
+  Visit:    https://preview-h535--medan-dulu-kini.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/medan-dulu-kini/deployments/preview/qtrnitxcjc
+  -> In progress...
+  OK Built in 2.9s
+  OK Deployed in 1.3s
+  OK Deployment succeeded! (6.5s)
+OK https://preview-h535--medan-dulu-kini.amplify.app answers 200 after 3s
+The change reaches all visitors in about 5 to 10 seconds.
+exit=0

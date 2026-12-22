@@ -185,8 +185,13 @@ untuk preview saja. Kartu dari Drive (diunggah 21 Des oleh akun mahasiswa) disal
   diperjelas (jalan utama lebar, dekat persimpangan, patokan gedung berserambi tiang di kiri dan gedung sudut di kanan).
   Kartu ini tidak dipakai di galeri.
 - Uji 360 px dan desktop, ID dan EN, konsol tanpa galat.
-- Deploy preview **tertunda**: sesi AWS SSO kedaluwarsa (exit 253). Menunggu Akhyar menjalankan ``aws sso login``.
-- Bukti: ``bukti/16a``–``16d``.
+- Deploy preview sempat tertunda karena sesi AWS SSO kedaluwarsa (exit 253). Akhyar login ulang sendiri, lalu deploy
+  **qtrnitxcjc** berhasil (preview, 6,5 dtk, HTTP 200). Cek di URL preview, 360 px: hero "Now · 2026", 4 kartu galeri
+  termuat (versi kecil), catatan Istana dan petunjuk Kesawan selatan tampil, konsol tanpa galat. Production tidak disentuh.
+- PDF panduan mahasiswa ternyata ikut ter-commit (0cdd9d4) dan memuat tautan ke folder Drive mahasiswa. Dilepas dari repo
+  (b154721, tanpa menulis ulang riwayat; salinan lokal tetap ada), ``panduan/*.pdf`` masuk ``.gitignore``. File itu masih
+  ada di riwayat Git publik, jadi akses folder Drive perlu dibatasi oleh Akhyar.
+- Bukti: ``bukti/16a``–``16d`` (lokal), ``16e`` (log deploy), ``16f`` (preview live, 360 px).
 
 ## Berikutnya
 
