@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cariSitus, teksSitus } from '../data/situs.js'
 import FotoLama from '../lib/FotoLama.jsx'
-import { ATUR_AWAL, buatKartu, geometriTerlihat, sudahDiatur } from '../lib/kartu.js'
+import { ATUR_AWAL, buatKartu, geometriTerlihat, sudahDiatur, fotoKiniSaja } from '../lib/kartu.js'
 import { buatGarisTepi } from '../lib/garisTepi.js'
 import { useBahasa } from '../lib/bahasa.jsx'
 
@@ -139,7 +139,7 @@ export default function Kamera({ id }) {
   const [fotoSiap, setFotoSiap] = useState(false)
   const [tepi, setTepi] = useState({ url: '', gagal: false })
   const [fotoGaleri, setFotoGaleri] = useState(null) // object URL
-  const [hasil, setHasil] = useState(null) // { url, blob }
+  const [hasil, setHasil] = useState(null) // { url, blob, kini?: { url, blob } }
   const [sibuk, setSibuk] = useState(false)
   const [pesan, setPesan] = useState('')
   const [tips, setTips] = useState(() => !sudahLihatTips())
@@ -196,7 +196,14 @@ export default function Kamera({ id }) {
   }, [hasil, status])
 
   useEffect(() => () => fotoGaleri && URL.revokeObjectURL(fotoGaleri), [fotoGaleri])
-  useEffect(() => () => hasil && URL.revokeObjectURL(hasil.url), [hasil])
+  useEffect(
+    () => () => {
+      if (!hasil) return
+      URL.revokeObjectURL(hasil.url)
+      if (hasil.kini) URL.revokeObjectURL(hasil.kini.url)
+    },
+    [hasil],
+  )
 
   // Ukuran ruang untuk bingkai (di antara bilah atas dan panel bawah).
   useLayoutEffect(() => {
@@ -262,6 +269,11 @@ export default function Kamera({ id }) {
     try {
       const kotak = bingkaiRef.current?.getBoundingClientRect()
       const geometriKini = kotak ? geometriTerlihat(kiniEl, kotak) : null
+      // Foto kini mentah diambil dulu, sebelum kartu, dari bingkai yang sama.
+      const kiniBlob = await fotoKiniSaja(kiniEl).catch((err) => {
+        console.warn('Foto kini:', err)
+        return null
+      })
       const blob = await buatKartu({
         situs,
         t,
@@ -272,7 +284,7 @@ export default function Kamera({ id }) {
         geometriKini,
         atur,
       })
-      setHasil({ blob, url: URL.createObjectURL(blob) })
+      setHasil({ blob, url: URL.createObjectURL(blob), kini: kiniBlob && { blob: kiniBlob, url: URL.createObjectURL(kiniBlob) } })
     } catch (err) {
       console.error('Kartu:', err)
       setPesan(err?.name === 'SecurityError' ? t('kamera.gagalCors') : t('kamera.gagalKartu'))
@@ -283,6 +295,9 @@ export default function Kamera({ id }) {
   }
 
   const namaFile = `dulu-kini-${situs.id}.jpg`
+  const hariIni = new Date()
+  const tanggal = [hariIni.getFullYear(), hariIni.getMonth() + 1, hariIni.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+  const namaFileKini = `medan-dulu-kini_${situs.id}_${tanggal}_kini.jpg`
   const bisaBagikan =
     hasil && navigator.canShare?.({ files: [new File([hasil.blob], namaFile, { type: 'image/jpeg' })] })
 
@@ -416,6 +431,11 @@ export default function Kamera({ id }) {
             <a className={`tombol ${bisaBagikan ? '' : 'tombol-utama'}`} href={hasil.url} download={namaFile}>
               {t('hasil.unduh')}
             </a>
+            {hasil.kini && (
+              <a className="tombol tombol-kini" href={hasil.kini.url} download={namaFileKini}>
+                {t('hasil.unduhKini')}
+              </a>
+            )}
             <button type="button" className="tombol" onClick={() => setHasil(null)}>
               {t('hasil.ulang')}
             </button>

@@ -10,6 +10,23 @@ export function ukuranSumber(el) {
 }
 
 /**
+ * Foto kini apa adanya (bingkai kamera atau foto galeri), resolusi penuh sumbernya, tanpa foto lama.
+ * Digambar ulang lewat kanvas, jadi metadata seperti lokasi GPS dari foto galeri ikut terbuang.
+ * Ditambahkan setelah uji lapangan 21 Des 2026: mahasiswa hanya mengunduh kartu, foto aslinya hilang.
+ */
+export function fotoKiniSaja(el) {
+  const { w, h } = ukuranSumber(el)
+  if (!w || !h) return Promise.reject(new Error('Sumber foto belum siap'))
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  c.getContext('2d').drawImage(el, 0, 0, w, h)
+  return new Promise((resolve, reject) =>
+    c.toBlob((b) => (b ? resolve(b) : reject(new Error('Gagal membuat gambar'))), 'image/jpeg', 0.92),
+  )
+}
+
+/**
  * Letak elemen kamera/galeri (object-fit: cover) relatif terhadap bingkai di layar, dalam piksel layar.
  * Dipakai untuk menggambar panel KINI persis seperti yang terlihat di bingkai, termasuk saat foto lama
  * digeser, diperbesar, atau diputar dengan "Atur foto lama".

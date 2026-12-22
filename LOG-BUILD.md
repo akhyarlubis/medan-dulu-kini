@@ -193,6 +193,21 @@ untuk preview saja. Kartu dari Drive (diunggah 21 Des oleh akun mahasiswa) disal
   ada di riwayat Git publik, jadi akses folder Drive perlu dibatasi oleh Akhyar.
 - Bukti: ``bukti/16a``–``16d`` (lokal), ``16e`` (log deploy), ``16f`` (preview live, 360 px).
 
+## 22 Des 2026: temuan uji lapangan, foto kini asli tidak tersimpan
+
+Akhyar meneruskan balasan mahasiswa: foto aslinya tidak tersimpan, karena mereka hanya mengunduh kartu perbandingan.
+App memang hanya menyimpan kartu, dan itu baru terlihat saat dipakai orang lain di lapangan (bahan "aha" untuk artikel).
+
+- Layar hasil kini punya tombol sekunder **"Simpan foto kini saja" / "Save today's photo only"**, di samping Unduh/Bagikan.
+  Tombol ini mengunduh bingkai kamera (atau foto galeri) apa adanya dengan resolusi penuh sumbernya, JPEG 0,92,
+  nama file ``medan-dulu-kini_<situs>_<tanggal>_kini.jpg``. Foto digambar ulang lewat kanvas, jadi metadata GPS dari foto
+  galeri ikut terbuang. Tata letak lain tidak berubah.
+- Uji (kamera tiruan 1920x1080): file 1920x1080 image/jpeg, nama file benar. Tombol muat di 360x740 dan mendatar 740x360
+  (bawah tombol 341 px < 360), ID dan EN, konsol tanpa galat.
+- Deploy preview **fb59ah1u71** berhasil (HTTP 200). Production tidak disentuh.
+- Foto kini di beranda tetap memakai potongan kartu mahasiswa.
+- Bukti: ``bukti/17a``–``17c`` (screenshot), ``17d`` (log deploy).
+
 ## Berikutnya
 
 - [ ] Deploy preview lewat Kiro + skill aws-amplify (lihat `PANDUAN-LANGKAH.md`, bagian B).

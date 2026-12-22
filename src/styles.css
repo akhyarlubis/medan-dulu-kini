@@ -297,3 +297,6 @@ h3 { font-size: 1.15rem; }
 .galeri-lapangan img { display: block; width: 100%; height: auto; border-radius: 10px; background: #2b2118;
   box-shadow: 0 4px 18px rgba(43, 33, 24, 0.18); }
 .galeri-lapangan figcaption { margin-top: 6px; }
+
+/* Unduh foto kini mentah (temuan uji lapangan): tombol sekunder yang lebih kecil */
+.hasil .tombol-kini { min-height: 40px; padding: 6px 14px; font-size: 0.88rem; border-style: dashed; }
