@@ -283,3 +283,15 @@ Akhyar: "ya production, ya push" (14.48 WIB), atas laporan preview demo-tahun-v0
   lightbox, demo sampai kartu jadi, halaman situs dengan catatan tahun. Satu percobaan pertama desktop ID sempat
   time-out saat memuat (jaringan); diulang dan lolos semua. Bukti 21b.
 - Branch `demo-tahun-v0.4` di-push ke GitHub (tidak digabung ke main).
+
+## 26 Des 2026: foto demo ter-zoom di laptop (branch fix-demo-fit)
+
+Laporan Akhyar: di mode demo pada laptop, foto kini tampak ter-zoom dan tidak utuh.
+- Penyebab: foto galeri/demo memakai `object-fit: cover` ke **seluruh layar**. Di layar lebar foto diperbesar mengikuti
+  layar, jadi bingkai hanya memuat ±35–40% foto (Masjid Raya 15%) pada 1366×768. Di ponsel 360 px pun sama.
+- Perbaikan (commit 8da6a4a): foto diskalakan "cover" terhadap **bingkai** dan dipusatkan di bingkai; sisa foto tetap
+  tampak redup di sekeliling bingkai. Kini 82–93% foto berada di dalam bingkai (sisanya karena rasio foto lama berbeda),
+  sama di 1366, 1920 dan 360 px. Kartu hasil memakai bagian yang sama. Kamera sungguhan tidak berubah.
+- Uji lokal 1366×768 (ID), 1920×1080 (EN), 360 px (ID): Tumpuk, Geser, Garis tepi, kartu; tanpa galat konsol.
+  Bukti 22a (sebelum/sesudah), 22b (mode + kartu), 22c (360 px).
+- Deploy preview tertunda: sesi login AWS kedaluwarsa (bukti 22d). Menunggu Akhyar login ulang.
