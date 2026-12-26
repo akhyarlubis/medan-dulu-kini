@@ -164,7 +164,7 @@ export const TEKS = {
     'tentang.ujiIsi':
       'App ini diuji langsung di lokasi pada 21 Desember 2026 oleh mahasiswa Universitas Pembangunan Panca Budi (UNPAB), Medan, dalam dua kelompok.',
     'tentang.ujiLisensi': 'Kartu dan foto mereka dipakai dengan izin, berlisensi CC BY 4.0, dengan nama mereka sebagai kredit.',
-    'tentang.kaki': 'Dibangun dengan AWS Amplify untuk hackathon “Amplify Your Ideas”. Kode sumber berlisensi MIT.',
+    'tentang.kaki': 'Dibangun dengan AWS Amplify. Kode sumber berlisensi MIT.',
 
     'galat.judul': 'Ada yang tidak beres',
     'galat.isi': 'Halaman ini gagal dimuat. Coba muat ulang, atau kembali ke beranda.',
@@ -334,7 +334,7 @@ export const TEKS = {
     'tentang.ujiIsi':
       'The app was tested on site on 21 December 2026 by students of Universitas Pembangunan Panca Budi (UNPAB), Medan, in two groups.',
     'tentang.ujiLisensi': 'Their cards and photos are used with permission under CC BY 4.0, credited by name.',
-    'tentang.kaki': 'Built with AWS Amplify for the “Amplify Your Ideas” hackathon. Source code under the MIT license.',
+    'tentang.kaki': 'Built with AWS Amplify. Source code under the MIT license.',
 
     'galat.judul': 'Something went wrong',
     'galat.isi': 'This page failed to load. Try reloading, or go back to the home page.',

@@ -21,3 +21,7 @@ panduan/*.pdf
 # Draf naskah video & artikel (belum terbit)
 /naskah/
 /video/
+
+# Catatan build & bukti lomba: disimpan lokal saja, tidak ikut repo publik
+/LOG-BUILD.md
+/bukti/

@@ -1,6 +1,0 @@
-Bukti 22d - deploy PREVIEW: foto demo/galeri pas di bingkai (branch fix-demo-fit)
-Waktu: 2026-12-26 07.19.32 +0700
-Perintah: aws amplifygen3 deploy --env preview --region us-east-1
-
-AWS SSO session is expired or invalid. Run `aws sso login` to refresh and try again.
-exit=253

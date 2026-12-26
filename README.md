@@ -10,9 +10,8 @@ kartu **Dulu & Kini** (foto lama di kiri, foto Anda hari ini di kanan) yang siap
 you can line up the same view, then makes a shareable then-and-now card. Built and deployed with AWS Amplify Gen 3
 and the `aws-amplify` skill from the AWS Agent Toolkit.*
 
-> Status: v0.3 (20 Des 2026, di branch `ui-v0.3`, live di preview). 5 situs, semuanya dengan foto lama domain
-> publik; antarmuka dwibahasa Indonesia/Inggris. Dibuat untuk hackathon
-> AWS "Amplify Your Ideas".
+> Status: v0.4 (Des 2026). 5 situs, semuanya dengan foto lama domain publik; antarmuka dwibahasa
+> Indonesia/Inggris; mode demo tanpa kamera.
 
 ## Fitur
 
@@ -73,12 +72,10 @@ Identitas AWS yang men-deploy butuh izin `amplifygen3:*` dan izin IAM untuk role
 dibuat CLI. Contoh kebijakan (nomor akun diganti `<ACCOUNT_ID>`):
 [docs/kebijakan-izin-amplify.json](docs/kebijakan-izin-amplify.json).
 
-## Bagaimana app ini dibangun dengan skill Amplify (Agent Toolkit)
+## Alat yang dipakai
 
-Skill `aws-amplify` dipasang lewat wizard `aws configure agent-toolkit` (AWS CLI 2.44.5) untuk Claude Code dan
-Kiro, lalu dipakai untuk memilih Gen 3, menyiapkan `amplify.jsonc`, membuat app, dan men-deploy (preview dulu,
-production setelah pemilik setuju). Catatan langkah demi langkah, termasuk galat dan cara mengatasinya, ada di
-[LOG-BUILD.md](LOG-BUILD.md). Daftar bukti untuk submisi: [bukti/DAFTAR-BUKTI.md](bukti/DAFTAR-BUKTI.md).
+App ini dibangun dengan bantuan Claude Code dan skill `aws-amplify` dari AWS Agent Toolkit, yang dipakai untuk
+memilih Amplify Gen 3, menyiapkan `amplify.jsonc`, membuat app, dan men-deploy (preview dulu, lalu production).
 
 ## Struktur
 
@@ -93,8 +90,6 @@ src/lib/FotoLama.jsx    foto lama: file lokal -> IIIF -> placeholder
 scripts/unduh-foto.mjs  unduh potongan foto lama saat build
 public/kini/            foto "kini" untuk penggeser beranda (lihat BACA.txt)
 amplify.jsonc           konfigurasi Amplify Gen 3
-LOG-BUILD.md            catatan build dengan skill aws-amplify
-bukti/                  bukti teks untuk submisi hackathon
 ```
 
 ## Menambah situs

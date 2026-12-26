@@ -1,6 +1,0 @@
-Bukti - verifikasi kredensial Amplify Gen 3 (Critical Rule 1 skill aws-amplify)
-Waktu: 2026-12-20 15.08.17 +07:00
-ap-southeast-1: 'Amplify is not available in the ap-southeast-1 Region.' -> pakai us-east-1
-Perintah: aws amplifygen3 app list --region us-east-1
-
-User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/AWSReservedSSO_AmplifyBuild_<id>/<user> is not authorized to perform: amplifygen3:ListApps on resource: arn:aws:amplifygen3:us-east-1:<ACCOUNT_ID>:app/* because no identity-based policy allows the amplifygen3:ListApps action
