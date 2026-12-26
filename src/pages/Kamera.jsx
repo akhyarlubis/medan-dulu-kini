@@ -139,6 +139,7 @@ export default function Kamera({ id, demo: mintaDemo = false }) {
   const [panelTerbuka, setPanelTerbuka] = useState(true)
   const [rasio, setRasio] = useState(4 / 3)
   const [area, setArea] = useState({ w: 0, h: 0 })
+  const [ukuranGaleri, setUkuranGaleri] = useState(null) // ukuran asli foto galeri/demo
   const [fotoSiap, setFotoSiap] = useState(false)
   const [tepi, setTepi] = useState({ url: '', gagal: false })
   const [fotoGaleri, setFotoGaleri] = useState(null) // object URL
@@ -204,6 +205,7 @@ export default function Kamera({ id, demo: mintaDemo = false }) {
   }, [hasil, status])
 
   useEffect(() => () => fotoGaleri?.startsWith('blob:') && URL.revokeObjectURL(fotoGaleri), [fotoGaleri])
+  useEffect(() => setUkuranGaleri(null), [fotoGaleri])
   useEffect(
     () => () => {
       if (!hasil) return
@@ -327,6 +329,20 @@ export default function Kamera({ id, demo: mintaDemo = false }) {
   const lebarBingkai = Math.max(0, Math.min(area.w, area.h * rasio))
   const tinggiBingkai = lebarBingkai / rasio
 
+  // Foto galeri/demo: skala "cover" terhadap bingkai, dipusatkan di bingkai. Bagian foto di luar bingkai
+  // tetap terlihat (diredupkan bayangan bingkai), jadi foto tampil utuh dan tidak ter-zoom di layar lebar.
+  let gayaGaleri
+  if (status === 'galeri' && ukuranGaleri?.w && lebarBingkai > 0 && areaRef.current) {
+    const sk = Math.max(lebarBingkai / ukuranGaleri.w, tinggiBingkai / ukuranGaleri.h)
+    const a = areaRef.current
+    gayaGaleri = {
+      width: ukuranGaleri.w * sk,
+      height: ukuranGaleri.h * sk,
+      left: a.offsetLeft + a.offsetWidth / 2,
+      top: a.offsetTop + a.offsetHeight / 2,
+    }
+  }
+
   const gayaFotoLama = mode === 'tumpuk' ? { opacity: nilai / 100 } : mode === 'geser' ? { opacity: 1 } : { opacity: 0 }
   // Potongan "Geser" dipasang di wadah yang tidak ikut diatur, supaya batasnya tetap tegak di bingkai.
   const gayaPotong = mode === 'geser' ? { clipPath: `inset(0 ${100 - nilai}% 0 0)` } : undefined
@@ -403,7 +419,16 @@ export default function Kamera({ id, demo: mintaDemo = false }) {
   return (
     <main className="kamera">
       {status === 'galeri' ? (
-        <img ref={galeriRef} src={fotoGaleri} alt="" className="kamera-latar" />
+        // Foto galeri/demo diskalakan terhadap BINGKAI, bukan layar penuh (lihat gayaGaleri):
+        // dulu object-fit: cover ke layar laptop membuat foto tampak ter-zoom, bingkai hanya memuat ±40% foto.
+        <img
+          ref={galeriRef}
+          src={fotoGaleri}
+          alt=""
+          className={gayaGaleri ? 'galeri-pas' : 'kamera-latar'}
+          style={gayaGaleri}
+          onLoad={(e) => setUkuranGaleri({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+        />
       ) : (
         <video ref={videoRef} className="kamera-latar" playsInline muted autoPlay />
       )}
